@@ -5,9 +5,9 @@ description: 빈 프로젝트에 React + TypeScript(Vite) 프론트엔드 뼈대
 
 # /sdd-init-react
 
-새 React 프로젝트를 한 번 세팅하는 절차다. 평소 코드 규칙은 `.claude/stacks/react.md`, SDD 진행은 2번에서 고른 방식의 스킬이 맡는다. 아래 단계를 순서대로 **모두** 수행한다(`CLAUDE.md`만 만들고 끝내지 않는다). SDD 방식별 값(스킬 폴더, 방법론, 첫 명령, 기능 문서, 기능 요구사항 위치)은 `.claude/skills/sdd-init-fastapi/SKILL.md` 맨 위 표를 따른다.
+새 React 프로젝트를 한 번 세팅하는 절차다. 평소 코드 규칙은 `.claude/stacks/react.md`, SDD 진행은 2번에서 고른 방식의 스킬이 맡는다. 아래 단계를 순서대로 **모두** 수행한다(`CLAUDE.md`만 만들고 끝내지 않는다). SDD 방식별 값(스킬 폴더, 방법론, 첫 명령, 기능 문서, 기능 요구사항 위치)과 **대상 폴더** 규칙(`/sdd-init-react [폴더]`)은 `.claude/skills/sdd-init-fastapi/SKILL.md` 맨 위를 따른다.
 
-1. **확인**: `.claude/stacks/react.md`와 `.claude/skills/sdd-feat/`·`.claude/skills/sdd-speckit/`가 있는지 본다. 없으면 `git submodule update --init`을 안내하고 멈춘다. `node -v`(20.19+ 또는 22.12+)와 `npm -v`를 확인하고, 없으면 설치를 안내하고 멈춘다. `package.json`이나 `src/`가 이미 있으면 덮어쓰지 말고 무엇을 할지 묻는다.
+1. **확인**: 저장소 루트의 `.claude/stacks/react.md`와 `.claude/skills/sdd-feat/`·`.claude/skills/sdd-speckit/`가 있는지 본다. 없으면 `git submodule update --init`을 안내하고 멈춘다. `node -v`(20.19+ 또는 22.12+)와 `npm -v`를 확인하고, 없으면 설치를 안내하고 멈춘다. 대상 폴더에 `package.json`이나 `src/`가 이미 있으면 덮어쓰지 말고 무엇을 할지 묻는다.
 2. **질문 한 번에 하기**(AskUserQuestion): SDD 방식(`sdd-speckit` / `sdd-feat`) / 서비스 이름과 한 줄 설명 / 화면이 여러 개라 라우팅이 필요한지(필요 → `react-router`) / 배포 대상(Netlify, Cloudflare Pages, Vercel, 미정) / 이슈 트래커: GitHub Project owner·Project 번호(없음 가능. 있으면 `gh project view <번호> --owner <owner>`로 제목 확인).
 3. **Vite 프로젝트 생성**: 현재 디렉터리에 다른 파일(`.claude/`, 기획 문서 등)이 있어도 되도록 임시 폴더에 만들어 옮긴다.
    - `npm create vite@latest .sdd-init-tmp -- --template react-ts --no-interactive` → `.sdd-init-tmp/`의 파일(숨김 파일 포함)을 루트로 옮기고 임시 폴더를 지운다. 같은 이름의 파일이 루트에 있으면 덮어쓰지 말고 합친다(`.gitignore`는 줄 합치기, `README.md`는 8번에서 다시 쓴다).

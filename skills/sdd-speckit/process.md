@@ -14,7 +14,7 @@
 | `.claude/skills/sdd-speckit/templates/` | 공통 | 산출물 템플릿 |
 | `.claude/skills/sdd-speckit-<단계>/SKILL.md` | 공통 | 단계별 실행 절차와 Grill 체크리스트 |
 | `.claude/stacks/<stack>.md` | 스택 | 코드 규칙과 "스택 연결 값"(레이어, 에러 표현, TASK 기본 순서, 확인 명령, 데이터 변경, 엣지 케이스 등) |
-| `CLAUDE.md` | 프로젝트 | 개요, 고유 모듈, 서비스 요구사항. 스택 파일을 `@import` |
+| `CLAUDE.md` | 프로젝트 | 개요, 고유 모듈, 서비스 요구사항. 스택 파일을 `@import`. 모노레포면 루트 `CLAUDE.md`의 "저장소 구성" 표가 폴더별 `CLAUDE.md`(스택 import)를 가리키고, 기능이 걸린 폴더의 것을 읽는다 |
 | `specs/NNN-<이름>/` | 기능 | 기능 하나의 spec~구현 기록 |
 
 같은 내용을 두 군데에 쓰지 않는다. 언어와 무관하면 이 파일, 같은 스택의 다른 프로젝트에도 맞으면 스택 파일, 이 프로젝트에서만 맞으면 `CLAUDE.md`.

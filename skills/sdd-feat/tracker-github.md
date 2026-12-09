@@ -17,7 +17,7 @@ gh project field-list <number> --owner <owner> --format json \
 ## TASK: 이슈 생성 (사용자가 작업 계획을 확인한 뒤, 이슈가 없는 작업만)
 ```bash
 gh issue create --title "T1 [<feature-name>] <작업 내용>" --assignee @me \
-  --body "선행: <없음|#번호>"$'\n\n'"문서: docs/<feature-name>/task.md"   # 출력: 이슈 URL
+  --body "선행: <없음|#번호>"$'\n\n'"문서: docs/NNN-<feature-name>/task.md"   # 출력: 이슈 URL
 gh project item-add <number> --owner <owner> --url <이슈 URL> --format json --jq .id   # 아이템 ID
 ```
 - 담당자는 `--assignee @me`(`gh`에 로그인한 사용자 본인).
@@ -47,7 +47,7 @@ gh pr create --base main --head feature/<feature-name> \
 <무엇을 추가·변경했는지 1~2줄>
 <이 변경이 서비스 전체 구조에서 어디에 해당하는지 1줄>
 
-- 문서: `docs/<feature-name>/` (PRD · SPEC · PLAN · TASK · IMPLEMENT)
+- 문서: `docs/NNN-<feature-name>/` (PRD · SPEC · PLAN · TASK · IMPLEMENT)
 
 ## 작업
 

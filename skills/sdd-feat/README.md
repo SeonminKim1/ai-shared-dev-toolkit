@@ -6,7 +6,7 @@
 
 SDD(Spec-Driven Development)는 "무엇을, 어떻게 만들지"를 문서(spec)로 먼저 정하고 코드를 작성하는 개발 방식
 
-`/sdd-feat` 스킬을 쓰면 기능 하나를 아래 5단계로 진행하고, 기능별 문서는 `docs/<feature-name>/`에 쌓인다. 명령 하나로 단계를 이어 가며, 각 단계 문서를 보여주고 확인받은 뒤 다음으로 넘어간다.
+`/sdd-feat` 스킬을 쓰면 기능 하나를 아래 5단계로 진행하고, 기능별 문서는 `docs/NNN-<feature-name>/`에 쌓인다. 명령 하나로 단계를 이어 가며, 각 단계 문서를 보여주고 확인받은 뒤 다음으로 넘어간다.
 
 | 단계 | 답하는 질문 | 산출물 |
 |---|---|---|
@@ -54,4 +54,4 @@ SDD(Spec-Driven Development)는 "무엇을, 어떻게 만들지"를 문서(spec)
 
 ## sdd-speckit과의 관계
 
-[GitHub spec-kit](https://github.com/github/spec-kit) 기반의 다른 방식이다. 한 프로젝트에서는 둘 중 하나만 쓰고, 문서 위치로 구분한다(`docs/<feature>/` → `sdd-feat`, `specs/NNN-*/` → `sdd-speckit`). 비교와 문서 옮기기는 [../sdd-speckit/README.md](../sdd-speckit/README.md) 참고.
+[GitHub spec-kit](https://github.com/github/spec-kit) 기반의 다른 방식이다. 한 프로젝트에서는 둘 중 하나만 쓰고, 문서 위치로 구분한다(`docs/NNN-<feature>/` → `sdd-feat`, `specs/NNN-*/` → `sdd-speckit`). 비교와 문서 옮기기는 [../sdd-speckit/README.md](../sdd-speckit/README.md) 참고.

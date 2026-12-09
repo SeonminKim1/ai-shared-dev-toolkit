@@ -13,7 +13,7 @@
 | `.claude/skills/sdd-feat/` | 공통 | `/sdd-feat` 실행 절차(`SKILL.md`), 단계별 문서 템플릿(`templates/`), 이슈 트래커 명령(`tracker-github.md`) |
 | `.claude/stacks/<stack>.md` | 스택 | 그 스택의 코드 규칙과 아래 "스택 연결 값". 같은 스택의 어느 프로젝트에도 맞는 내용만 |
 | `.claude/skills/sdd-init-<stack>/` | 스택 | 새 프로젝트 생성 스킬과 기본 코드 |
-| `CLAUDE.md` | 프로젝트 | 이 프로젝트에만 맞는 것: 개요, 고유 모듈, 서비스 요구사항. 스택 파일을 `@import` |
+| `CLAUDE.md` | 프로젝트 | 이 프로젝트에만 맞는 것: 개요, 고유 모듈, 서비스 요구사항. 스택 파일을 `@import`. 모노레포면 루트 `CLAUDE.md`의 "저장소 구성" 표가 폴더별 `CLAUDE.md`(스택 import)를 가리키고, 기능이 걸린 폴더의 것을 읽는다 |
 | `README.md` | 프로젝트 | 사람용: 소개, 실행 방법, 환경 변수, 스택 연결 값의 README 갱신 대상(API 목록, 화면 목록 등) |
 | `docs/<feature-name>/` | 기능 | 기능 하나의 PRD~구현 기록 |
 

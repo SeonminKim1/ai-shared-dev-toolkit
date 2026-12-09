@@ -16,7 +16,12 @@ description: 빈 프로젝트에 FastAPI + Python(uv) 백엔드 뼈대와 SDD용
 | 기능 문서 | `docs/<feature-name>/` | `specs/NNN-<이름>/` |
 | 기능 요구사항 위치 | `docs/<feature-name>/prd.md` | `specs/NNN-<이름>/spec.md`의 개요 |
 
-1. **확인**: `.claude/stacks/fastapi.md`와 `.claude/skills/sdd-feat/`·`.claude/skills/sdd-speckit/`가 있는지 본다. 없으면 `.claude` 서브모듈이 초기화되지 않은 것이므로 `git submodule update --init`을 안내하고 멈춘다. `src/`가 이미 있으면 덮어쓰지 말고 무엇을 할지 묻는다.
+**대상 폴더** (`/sdd-init-<stack> [폴더]`, 생략하면 저장소 루트): 모노레포의 하위 폴더(예: `backend`, `console`)에 만들 때 쓴다. 아래 단계의 경로·명령은 대상 폴더 기준이고, 하위 폴더면 다음만 다르다.
+- `.claude/`와 기능 문서(`docs/`·`specs/`)는 저장소 루트에 하나만 둔다.
+- `CLAUDE.md`(7번): 대상 폴더에 만들고, import는 상대 경로(`@../.claude/stacks/<stack>.md`), 스택 import 아래에 "스택 파일의 경로·명령은 이 폴더 기준" 한 줄을 둔다. 프로젝트 개요·서비스 요구사항·SDD 방식·이슈 트래커는 루트 `CLAUDE.md`에 두고, 루트에는 `## 저장소 구성` 표(폴더 | 내용 | 스택 규칙)에 이 폴더 행을 더한다. 루트 `CLAUDE.md`가 이미 있으면 덮어쓰지 않는다.
+- `README.md`(8번): 루트 하나에 `## <폴더>` 섹션(실행·환경 변수·API/화면 표)으로 더한다. 명령은 `cd <폴더> && ...`로 쓴다.
+
+1. **확인**: 저장소 루트의 `.claude/stacks/fastapi.md`와 `.claude/skills/sdd-feat/`·`.claude/skills/sdd-speckit/`가 있는지 본다. 없으면 `.claude` 서브모듈이 초기화되지 않은 것이므로 `git submodule update --init`을 안내하고 멈춘다. 대상 폴더에 `src/`가 이미 있으면 덮어쓰지 말고 무엇을 할지 묻는다.
 2. **질문 한 번에 하기**(AskUserQuestion): SDD 방식(`sdd-speckit` (Recommended): spec-kit 단계·산출물 / `sdd-feat`: PRD → SPEC → PLAN → TASK → IMPLEMENT) / 서비스 한 줄 설명 / DB(MongoDB, PostgreSQL, 없음) / 연동할 외부 시스템(없음 가능) / 이슈 트래커: GitHub Project owner·Project 번호(없음 가능. 있으면 `gh project view <번호> --owner <owner>`로 제목 확인).
 3. **uv 프로젝트 생성**
    - `uv init --bare --python 3.11` (이미 `pyproject.toml`이 있으면 생략)

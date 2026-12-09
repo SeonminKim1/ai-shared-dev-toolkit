@@ -32,6 +32,7 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 ```sh
 # 0. 새 프로젝트면 먼저 1회: 뼈대·CLAUDE.md·README 생성, SDD 방식 선택
 /sdd-init-fastapi    # React 프론트엔드면 /sdd-init-react
+/sdd-init-fastapi backend   # 모노레포: 하위 폴더에 (/sdd-init-react console)
 
 # sdd-speckit
 /sdd-speckit-specify 유저가 주문을 생성한다.   # specs/004-api-order-create/ + 브랜치

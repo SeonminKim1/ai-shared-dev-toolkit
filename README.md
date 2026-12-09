@@ -26,7 +26,7 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 | 기반 | [GitHub spec-kit](https://github.com/github/spec-kit) 단계·산출물 (`specify` CLI 없이 동작) | 이 툴킷의 자체 방식 |
 | 단계 | specify → clarify → plan → tasks → analyze → implement ↔ converge | PRD → SPEC → PLAN → TASK → IMPLEMENT |
 | 명령 | 단계마다 `/sdd-speckit-<단계>` | `/sdd-feat` 하나로 진행 |
-| 문서 위치 | `specs/NNN-<이름>/` | `docs/<feature>/` |
+| 문서 위치 | `specs/NNN-<이름>/` | `docs/NNN-<feature>/` |
 | 맞는 경우 | 산출물·점검(analyze, converge)을 꼼꼼히 남길 때. `/sdd-init-fastapi` 추천값 | 문서를 가볍게 유지할 때 |
 
 ```sh

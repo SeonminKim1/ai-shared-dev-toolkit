@@ -17,7 +17,7 @@
 | `.claude/skills/sdd-init-<stack>/` | 스택 | 새 프로젝트 생성 스킬과 기본 코드 |
 | `CLAUDE.md` | 프로젝트 | 이 프로젝트에만 맞는 것: 개요, 고유 모듈, 서비스 요구사항. 스택 파일을 `@import`. 모노레포면 루트 `CLAUDE.md`의 "저장소 구성" 표가 폴더별 `CLAUDE.md`(스택 import)를 가리키고, 기능이 걸린 폴더의 것을 읽는다 |
 | `README.md` | 프로젝트 | 사람용: 소개, 실행 방법, 환경 변수, 스택 연결 값의 README 갱신 대상(API 목록, 화면 목록 등) |
-| `docs/<feature-name>/` | 기능 | 기능 하나의 PRD~구현 기록 |
+| `docs/NNN-<feature-name>/` | 기능 | 기능 하나의 PRD~구현 기록 |
 
 - 새 스택에 적용할 때는 공통 파일은 그대로 두고 `stacks/<stack>.md`와 `skills/sdd-init-<stack>/`만 새로 만듭니다.
 - 같은 내용을 두 군데에 쓰지 않습니다. 어디에 둘지 헷갈리면: 언어와 무관하면 이 파일, 같은 스택의 다른 프로젝트에도 맞으면 스택 파일, 이 프로젝트에서만 맞으면 `CLAUDE.md`.
@@ -39,7 +39,7 @@
 | **추가 완료 항목** | 스택에만 있는 완료 체크리스트 항목 |
 
 ## 한눈에 보기
-기능 하나당 `docs/<feature-name>/` 폴더 하나에 아래 문서를 차례로 만듭니다. `<feature-name>`은 kebab-case에 접두사를 붙입니다: HTTP API `api-`, 화면·UI `ui-`, 백그라운드 컴포넌트 `component-`, 도메인 모델만 정의 `domain-`.
+기능 하나당 `docs/NNN-<feature-name>/` 폴더 하나에 아래 문서를 차례로 만듭니다. `<feature-name>`은 kebab-case에 접두사를 붙입니다: HTTP API `api-`, 화면·UI `ui-`, 백그라운드 컴포넌트 `component-`, 도메인 모델만 정의 `domain-`. `NNN`은 `docs/`에 있는 가장 큰 번호 + 1(3자리, 처음은 `001`)로 만든 순서를 나타냅니다. 브랜치·커밋 scope·명령 인자에는 번호 없는 `<feature-name>`을 씁니다.
 
 | 단계 | 답하는 질문 | 산출물 (템플릿: `.claude/skills/sdd-feat/templates/`) | 넘어가는 기준 |
 |---|---|---|---|

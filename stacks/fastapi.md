@@ -62,7 +62,7 @@ SDD 방법론(`process.md`)의 단계에서 스택마다 달라지는 값이다.
 | `src/models/` | `<도메인>_models.py`: DB document 모델과 그 도메인에 딸린 모델(입력 템플릿, 페이지 등)을 함께 둔다. 도메인 이름은 컬렉션 이름의 단수 | `user_job_models.py` (컬렉션 `user_jobs`) |
 | `tests/` | `test_<대상 모듈 이름>.py` | `test_user_job_models.py` |
 
-- 접미사 규칙의 예외: 여러 도메인이 함께 쓰는 정의는 내용으로 이름 짓는다(`models/enums.py`, `models/k8s_names.py`). 클래스·주입 없이 import하는 순수 함수 모듈은 `<대상>_<역할>.py`로 짓는다(`services/job_templates.py`, `services/job_cursor.py`). 이 경우 `_service`를 붙이지 않는다(주입하는 service 클래스와 구분).
+- 접미사 규칙의 예외: 여러 도메인이 함께 쓰는 정의는 내용으로 이름 짓는다(`models/enums.py`, `models/name_rules.py`). 클래스·주입 없이 import하는 순수 함수 모듈은 `<대상>_<역할>.py`로 짓는다(`services/order_pricing.py`, `services/order_cursor.py`). 이 경우 `_service`를 붙이지 않는다(주입하는 service 클래스와 구분).
 
 - 외부 시스템 클라이언트는 `services/<name>_service.py`의 클래스 하나로 감싸고, 다른 service는 그 클래스를 통해서만 호출한다.
 - 라우터가 없는 백그라운드 컴포넌트(watch, 스케줄러 등)도 DB는 `repository/`, 외부 시스템은 래퍼 클래스를 통해서만 접근한다.

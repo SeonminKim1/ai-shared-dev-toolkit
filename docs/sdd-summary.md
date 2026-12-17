@@ -20,17 +20,22 @@
 
 ## sdd (공통 기반: init + stacks)
 - `/sdd-init-fastapi`, `/sdd-init-react`: 새 프로젝트 뼈대·`CLAUDE.md`·README 생성, SDD 방식 선택 (1회)
+- 대상 폴더 인자(`/sdd-init-<스택> [폴더]`)로 모노레포 하위 폴더도 지원. `.claude/`·기능 문서·README는 루트에 하나
+- 루트 `CLAUDE.md`·문서에 이미 정해진 값은 다시 묻지 않음
 - `stacks/*.md`: 스택 규칙 + "스택 연결 값"(에러 표, 변경 파일, 확인 명령 등)
 - FastAPI → Spring Boot(초안) → React 순으로 확장
 - 공통 문서는 스택 중립으로 정리. 스택별 표현은 연결 값으로 뺌
+- 대원칙: 모든 문서는 간결하게 핵심만. 기호로 압축하지 않고 소제목·표·짧은 문장으로 나눔 (두 방식 모두)
 
 <br>
 
 ## sdd-feat (11-05)
-- 자체 5단계: PRD → SPEC → PLAN → TASK → IMPLEMENT, 문서는 `docs/<feature>/`
+- 자체 5단계: PRD → SPEC → PLAN → TASK → IMPLEMENT, 문서는 `docs/NNN-<feature>/`
 - `/sdd-feat` 하나로 진행. 단계마다 문서 확인 후 다음
 - 작은 변경은 단계 축소 (버그·문구는 바로 IMPLEMENT)
 - GitHub Project 연동(`tracker-github.md`). speckit도 재사용
+- 기능 폴더 번호(12-09): speckit처럼 3자리 순번. 브랜치·커밋·명령 인자는 번호 없는 이름
+- 독립 리뷰(12-10): 단계 문서와 작업 하나가 끝날 때마다, 보여주기 전에 맥락 없는 서브에이전트가 리뷰. 작성자 시점의 빈틈을 잡기 위함
 
 <br>
 

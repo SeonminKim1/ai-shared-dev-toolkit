@@ -37,8 +37,11 @@ topics/<slug>/_digest.md           ← PDF 핵심 정리 (Claude가 작성)
 posts/<slug>/post.html             ← 본문 HTML
 posts/<slug>/preview.html          ← 미리보기 + 복사 버튼 (preview.sh가 생성, 직접 수정 X)
 posts/<slug>/meta.md               ← 제목, 카테고리, 태그, 이미지/TODO 체크리스트
+archive/<slug>/topic/, post/       ← 끝난 글 (소재와 결과물을 글 하나 폴더에 함께 보관)
 ```
 - slug는 소재 파일/폴더 이름. 내용만 붙여넣으면 짧은 영문 kebab-case slug로 `topics/<slug>/01.md`에 저장 후 진행.
+- **끝난 글 = 티스토리에 발행된 글** (또는 사용자가 더 안 쓰기로 한 글). 사용자가 "발행했어"라고 하면 `topics/<slug>*` → `archive/<slug>/topic/`, `posts/<slug>/` → `archive/<slug>/post/`로 옮기고, meta.md `- 유형:` 위에 `- 상태: 발행 <URL>`(모르면 `발행`) 또는 `- 상태: 보류 (이유, 날짜)`를 적는다. 발행 여부가 애매하면 사용자에게 묻는다.
+- 소재 추가·수정 요청의 slug가 `archive/`에 있으면 `topics/`, `posts/`로 다시 꺼내 작업한다 (훅은 `posts/` 경로에서만 돎). `preview.sh`, `copy.sh`는 `archive/<slug>/post/`도 찾는다.
 
 ## 워크플로우
 ### 1) 첫 생성

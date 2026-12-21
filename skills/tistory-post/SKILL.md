@@ -37,8 +37,11 @@ topics/<slug>/_digest.md           ← PDF 핵심 정리 (Claude가 작성)
 posts/<slug>/post.html             ← 본문 HTML
 posts/<slug>/preview.html          ← 미리보기 + 복사 버튼 (preview.sh가 생성, 직접 수정 X)
 posts/<slug>/meta.md               ← 제목, 카테고리, 태그, 이미지/TODO 체크리스트
+archive/<slug>/topic/, post/       ← 끝난 글 (소재와 결과물을 글 하나 폴더에 함께 보관)
 ```
 - slug는 소재 파일/폴더 이름. 내용만 붙여넣으면 짧은 영문 kebab-case slug로 `topics/<slug>/01.md`에 저장 후 진행.
+- **끝난 글 = 티스토리에 발행된 글** (또는 사용자가 더 안 쓰기로 한 글). 옮기는 방법은 워크플로우 3) 발행 완료.
+- 소재 추가·수정 요청의 slug가 `archive/`에 있으면 `topics/`, `posts/`로 다시 꺼내 작업한다 (훅은 `posts/` 경로에서만 돎). `preview.sh`, `copy.sh`는 `archive/<slug>/post/`도 찾는다.
 
 ## 워크플로우
 ### 1) 첫 생성
@@ -56,7 +59,18 @@ posts/<slug>/meta.md               ← 제목, 카테고리, 태그, 이미지/T
 - 기존 섹션 보강이면 그 섹션에, 새 주제면 h2 추가 후 번호 재정렬.
 - meta.md 변경 이력에 "NN.md 반영: 무엇을 어디에" 한 줄. 미리보기는 훅이 갱신.
 
-### 3) 사실성
+### 3) 발행 완료
+사용자가 "발행했어", "작성 완료했어 <URL>"처럼 알리면:
+1. `<스킬 디렉터리>/scripts/archive.sh <slug> <URL>` 실행 (작업 폴더에서). 하는 일:
+   - `topics/<slug>*` → `archive/<slug>/topic/`, `posts/<slug>/` → `archive/<slug>/post/`
+   - meta.md `- 유형:` 위에 `- 상태: 발행 <URL>`
+   - **발행본이 최종본**: 초안은 `post.draft.html`로 남기고, 발행본 본문을 받아 `post.html`로 교체 (이미지는 `[이미지: 파일명 / 캡션]` 자리로), meta.md 1번 제목을 발행 제목으로, 미리보기 재생성
+2. `post.draft.html`과 `post.html`을 비교해 **사용자가 직접 고친 습관**(제목 키워드, 문구, 구조, 이미지 위치 등)을 찾고, 반복될 만한 것만 SKILL.md 규칙 수정안을 표로 제안 → 고른 번호만 반영 (스킬은 서브모듈이라 새 브랜치 → 커밋 → push → PR).
+3. 응답은 옮긴 경로, 발행 제목, 수정안 표만.
+- 발행 안 하고 접는 글: `archive.sh <slug> --hold "이유"` → `- 상태: 보류 (이유, 날짜)`.
+- slug·URL·발행 여부가 애매하면(블로그 목록에서 못 찾는 등) 사용자에게 묻는다. 블로그 글 목록은 `https://yubi5050.tistory.com/category`에서 볼 수 있다.
+
+### 4) 사실성
 - 소재에 없는 **개인 경험·수치·날짜·회사명은 지어내지 않는다.** 빈 곳은 본문에 `[TODO: 필요한 것]`, meta.md에도 기록.
 - 개념/실습 글은 일반 기술 지식으로 설명·예시·코드 보강 가능. 버전·명령어가 불확실하면 TODO.
 - 링크는 소재에 있는 것과 공식 문서처럼 확실한 것만.

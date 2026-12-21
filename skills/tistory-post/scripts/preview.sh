@@ -4,10 +4,12 @@
 set -e
 ROOT="${TISTORY_ROOT:-$PWD}"  # posts/ 가 있는 작업 폴더 (기본: 현재 디렉터리)
 SLUG="${1:?usage: preview.sh <slug> [--no-open]}"
-FILE="$ROOT/posts/$SLUG/post.html"
-[[ -f "$FILE" ]] || { echo "not found: $FILE" >&2; exit 1; }
-OUT="$ROOT/posts/$SLUG/preview.html"
-TITLE=$(grep -m1 -E '^1\. ' "$ROOT/posts/$SLUG/meta.md" 2>/dev/null | sed -E 's/^1\. //; s/ ←.*//' || true)
+DIR="$ROOT/posts/$SLUG"
+[[ -f "$DIR/post.html" ]] || DIR="$ROOT/archive/$SLUG/post"  # 발행 끝난 글은 archive/<slug>/post/
+FILE="$DIR/post.html"
+[[ -f "$FILE" ]] || { echo "not found: $ROOT/posts/$SLUG/post.html (archive/$SLUG/post/ 에도 없음)" >&2; exit 1; }
+OUT="$DIR/preview.html"
+TITLE=$(grep -m1 -E '^1\. ' "$DIR/meta.md" 2>/dev/null | sed -E 's/^1\. //; s/ ←.*//' || true)
 {
 cat <<HEAD
 <!doctype html>

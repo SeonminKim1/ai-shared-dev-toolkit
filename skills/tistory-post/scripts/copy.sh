@@ -6,6 +6,7 @@ MODE=rich; [[ "$1" == "--html" ]] && { MODE=html; shift; }
 ROOT="${TISTORY_ROOT:-$PWD}"  # posts/ 가 있는 작업 폴더 (기본: 현재 디렉터리)
 FILE="${1:?usage: copy.sh [--html] <slug | path/to/post.html>}"
 [[ -f "$FILE" ]] || FILE="$ROOT/posts/$1/post.html"
+[[ -f "$FILE" ]] || FILE="$ROOT/archive/$1/post/post.html"  # 발행 끝난 글
 [[ -f "$FILE" ]] || { echo "not found: $FILE" >&2; exit 1; }
 if [[ $MODE == html ]]; then
   pbcopy < "$FILE"; echo "copied (html source): $FILE"; exit 0

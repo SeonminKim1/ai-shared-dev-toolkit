@@ -7,13 +7,12 @@
 #   topics/<slug>.md, topics/<slug>/*  → archive/<slug>/topic/
 #   posts/<slug>/*                     → archive/<slug>/post/   (이미 archive에 있으면 이동 생략)
 #   meta.md `- 유형:` 위에 `- 상태: 발행 <URL>` 또는 `- 상태: 보류 (<이유>, <날짜>)`
-#   발행 URL이면: 기존 초안 → post.draft.html, 발행본 본문 → post.html (이미지는 [이미지: 파일명 / 캡션]),
-#                meta.md 1번 제목을 발행 제목으로, preview.html 재생성
+#   발행 URL이면: 기존 초안 → post.draft.html, 발행본 본문 → post.html (이미지는 [이미지: 파일명 / 캡션])
+#                meta.md 제목·미리보기는 건드리지 않음
 set -e
 ROOT="${TISTORY_ROOT:-$PWD}"
 SLUG="${1:?usage: archive.sh <slug> <URL | --hold 이유>}"
 ARG="${2:?usage: archive.sh <slug> <URL | --hold 이유>}"
-HERE="${0:A:h}"
 DST="$ROOT/archive/$SLUG"
 TODAY=$(date +%Y-%m-%d)
 
@@ -48,7 +47,7 @@ if [[ -n "$URL" ]]; then
   curl -sfL -A "Mozilla/5.0" "$URL" -o "$PAGE" || { echo "발행본을 받지 못함: $URL" >&2; exit 1; }
 fi
 
-# 3) meta.md 상태·제목, post.html 동기화
+# 3) meta.md 상태, post.html 동기화
 python3 -I - "$DST/post" "$STATUS" "$PAGE" "$TODAY" <<'PY'
 import re, sys, shutil, html
 from pathlib import Path
@@ -92,15 +91,6 @@ if page:
     (post / "post.html").write_text(body.rstrip() + "\n", encoding="utf-8")
 
     title = html.unescape(re.search(r"<title>(.*?)</title>", s, re.S).group(1)).strip()
-    # 제목 후보: 발행 제목을 1번으로, 나머지는 번호만 밀기
-    head, _, rest = m.partition("\n\n")
-    lines = head.split("\n")
-    if lines and lines[0].startswith("# 제목"):
-        olds = [re.sub(r"^\d+\.\s*", "", l).replace(" ← 추천", "").replace(" ← 발행 제목", "") for l in lines[1:] if l.strip()]
-        olds = [t for t in olds if t != title]
-        head = "\n".join(["# 제목", f"1. {title} ← 발행 제목"] + [f"{n}. {t}" for n, t in enumerate(olds, 2)])
-        m = head + "\n\n" + rest
-    m = m.rstrip() + f"\n- {today}: 발행본을 최종본으로 post.html 동기화 (초안은 post.draft.html)\n"
     print(f"title: {title}")
 
 meta.write_text(m, encoding="utf-8")
@@ -108,8 +98,6 @@ print(f"status: {status}")
 PY
 [[ -n "$PAGE" ]] && rm -f "$PAGE"
 
-# 4) 미리보기 재생성
-[[ -f "$DST/post/post.html" ]] && "$HERE/preview.sh" "$SLUG" --no-open </dev/null >/dev/null
 echo "archived: $DST"
 [[ -f "$DST/post/post.draft.html" && -n "$URL" ]] && echo "diff: $DST/post/post.draft.html ↔ post.html"
 exit 0

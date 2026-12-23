@@ -1,54 +1,63 @@
 # sdd-feat
 
-사람이 읽는 메모. Claude는 `SKILL.md`(실행 절차)와 `process.md`(방법론)를 읽는다.
-
-## 개요
-
-SDD(Spec-Driven Development)는 "무엇을, 어떻게 만들지"를 문서(spec)로 먼저 정하고 코드를 작성하는 개발 방식
-
-`/sdd-feat` 스킬을 쓰면 기능 하나를 아래 5단계로 진행하고, 기능별 문서는 `docs/NNN-<feature-name>/`에 쌓인다. 명령 하나로 단계를 이어 가며, 각 단계 문서를 보여주고 확인받은 뒤 다음으로 넘어간다.
-
-| 단계 | 답하는 질문 | 산출물 |
-|---|---|---|
-| 1. PRD | 왜, 무엇을 만드나? | `prd.md` |
-| 2. SPEC | 어떻게 동작하나? | `spec.md` |
-| 3. PLAN | 코드 어디를 바꾸나? | `plan.md` |
-| 4. TASK | 어떤 순서로 하나? | `task.md` |
-| 5. IMPLEMENT | 제대로 동작하나? | 코드 + `implement.md` |
-
-```sh
-/sdd-feat 유저가 주문을 생성한다.          # 새 기능 → docs/001-api-order-create/
-/sdd-feat api-order-create 쿠폰 필드 추가   # 기존 기능 수정
-```
-
-**작은 변경**은 단계를 줄인다: 버그·문구 수정은 바로 5단계, 기존 기능의 동작 변경은 `spec.md`를 고친 뒤 3~5단계, 새 API·화면·컴포넌트는 1단계부터.<br>
-**새 프로젝트**는 먼저 `/sdd-init-fastapi`(React는 `/sdd-init-react`)로 뼈대를 만든다. 전체 순서는 [루트 README](../../README.md)에 있다.
-
-방법론은 언어와 무관하고, 언어별 규칙만 스택 파일로 더한다. 지금은 **FastAPI**, **Spring Boot**(초안), **React**(프론트엔드)를 지원하며, 프로젝트에만 해당하는 규칙은 각 프로젝트 루트 `CLAUDE.md`에 둔다.
+기능 하나를 SDD 5단계로 개발하는 스킬. 사용법과 전체 프로세스는 [루트 README](../../README.md)에 있고, 여기에는 상세 내용만 둔다.
 
 <br>
 
-## 파일 구성
+## 기능 이름
 
-| 파일 | 구분 | 내용 |
+문서는 `docs/NNN-<feature-name>/`에 쌓인다. 단계별 산출물은 [루트 README](../../README.md#기능-개발-단계)에 있다.
+
+기능 이름에는 종류를 나타내는 접두사를 붙인다.
+
+| 접두사 | 종류 | 예 |
 |---|---|---|
-| `skills/sdd-feat/process.md` | 공통 | 방법론: 단계별 기준, Grill(질문 규칙), 문서 관리·커밋 규칙 |
-| `skills/sdd-feat/templates/` | 공통 | 단계별 문서 템플릿 (spec은 `api-`·`ui-`·`component-`·`domain-` 접두사별) |
-| `skills/sdd-feat/tracker-github.md` | 공통 | GitHub Project 이슈·상태 연동(`CLAUDE.md`에 owner·번호가 있을 때만)과 PR 생성(항상) |
-| `vendor/` | 공통 | 외부 스킬 원본. 읽는 때는 `process.md` "외부 스킬"과 스택 파일에 정한다 |
-| `skills/sdd-idea/`, `skills/sdd-design/` | 공통 | 기능을 시작하기 전의 기획(로드맵)과 디자인 기준 |
-| `skills/sdd-docs/` | 공통 | 단계가 끝난 뒤 문서 정리 |
-| `skills/sdd-init-fastapi/` | 스택 | 부트스트랩 절차와 기본 코드(`files/`) |
-| `skills/sdd-init-react/` | 스택 | React(Vite) 부트스트랩 절차와 기본 코드(`files/`) |
-| `stacks/fastapi.md` | 스택 | 레이어·DI·에러·테스트 규칙과 "스택 연결 값" |
-| `stacks/spring-boot.md` | 스택 | Spring Boot·Java 규칙 초안 |
-| `stacks/react.md` | 스택 | React·TypeScript(Vite) 프론트엔드 규칙과 새 프로젝트 순서 |
+| `api-` | HTTP API | `api-order-create` |
+| `ui-` | 화면 | `ui-order-form` |
+| `domain-` | 도메인 모델, 순수 로직 | `domain-order` |
+| `component-` | 백그라운드 작업, 스크립트 | `component-order-sync` |
 
 <br>
 
-## 다른 언어 추가
+## 변경 크기별 절차
+
+| 변경 | 시작 단계 | 문서 확인 |
+|---|---|---|
+| 새 기능 | PRD | 단계마다 (4번) |
+| 작은 기능 (기존 규칙만 재사용) | PRD | PRD·SPEC, PLAN·TASK로 묶어 2번 |
+| 기존 기능의 동작 변경 | SPEC | 바뀐 문서마다 |
+| 버그, 문구 수정 | IMPLEMENT | 없음 |
+
+구현 작업은 크기와 상관없이 하나 끝날 때마다 확인받는다.
+
+<br>
+
+## 개발 중 변경
+
+| 바뀐 것 | 방법 |
+|---|---|
+| 현재 기능의 동작 | 명세를 먼저 수정하고 이어서 구현 |
+| 현재 기능과 무관한 추가 | 로드맵의 다음 마일스톤에 넣고 계속 개발 |
+| 우선순위, 범위 | 현재 기능을 끝낸 뒤 `/sdd-idea <변경 내용>` |
+| 서비스 방향 | 개발을 멈추고 `/sdd-idea <변경 내용>` |
+| 디자인 | `/sdd-design <변경 내용>` |
+
+<br>
+
+## 파일
+
+| 파일 | 내용 |
+|---|---|
+| `SKILL.md` | 실행 절차 |
+| `process.md` | 방법론: 단계별 기준, 질문·리뷰·커밋 규칙, 프로젝트 문서의 역할 |
+| `templates/` | 단계별 문서 템플릿. SPEC은 접두사별 |
+| `tracker-github.md` | GitHub Project 이슈 연동(선택)과 PR 생성 |
+
+<br>
+
+## 스택 추가
 
 공통 파일은 그대로 두고 두 가지만 만든다.
 
-**스택 파일** : `stacks/<stack>.md` (`process.md`의 "스택 연결 값" 표 채우기)<br>
-**init 스킬** : `skills/sdd-init-<stack>/` (없으면 각 프레임워크의 생성 도구로 대체)
+- `stacks/<stack>.md`: 코드 규칙과 "스택 연결 값"(`process.md`의 표를 채운다)
+- `skills/sdd-init-<stack>/`: 프로젝트 세팅 스킬. 없으면 프레임워크의 생성 도구로 대신한다

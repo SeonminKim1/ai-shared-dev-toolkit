@@ -1,6 +1,6 @@
 # arch-diagram
 
-기술 로고가 들어간 아키텍처 그림을 JSON 원본에서 SVG로 만드는 스킬.
+기술 로고가 들어간 아키텍처 그림을 JSON 원본에서 SVG로 만드는 스킬. `/sdd-docs`가 아키텍처 다이어그램을 갱신할 때 쓰고, 직접 실행할 수도 있다.
 
 ![배포 구조 예시](examples/deployment.svg)
 

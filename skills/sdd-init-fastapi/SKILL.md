@@ -1,6 +1,6 @@
 ---
 name: sdd-init-fastapi
-description: 빈 프로젝트에 FastAPI + Python(uv) 백엔드 뼈대와 SDD용 CLAUDE.md·README를 만든다. 새 FastAPI 프로젝트를 시작하거나 "템플릿대로 세팅해줘"라고 할 때, 첫 기능(`/sdd-feat`)을 시작하기 전에 사용.
+description: 빈 프로젝트에 FastAPI + Python(uv) 백엔드 기본 구조와 SDD용 CLAUDE.md·README를 만든다. 새 FastAPI 프로젝트를 시작하거나 "템플릿대로 세팅해줘"라고 할 때, 첫 기능(`/sdd-feat`)을 시작하기 전에 사용.
 ---
 
 # /sdd-init-fastapi
@@ -78,7 +78,7 @@ description: 빈 프로젝트에 FastAPI + Python(uv) 백엔드 뼈대와 SDD용
    # <프로젝트 이름>
    <서비스 한 줄 설명>
 
-   ## 요구 사항
+   ## 실행 환경
    - Python 3.11+, uv, <DB>, <외부 시스템>, Docker(DB가 있으면 테스트용)
 
    ## 실행
@@ -102,5 +102,5 @@ description: 빈 프로젝트에 FastAPI + Python(uv) 백엔드 뼈대와 SDD용
    - 개발 프로세스(SDD): .claude/skills/sdd-feat/process.md — 기능은 `/sdd-feat <기능 설명>`으로 진행
    ```
 9. **확인**: `uv run ruff check .`, `uv run ruff format .`, `uv run pytest`가 모두 통과해야 한다.
-10. **커밋**: 확인받고 `main`에 `chore: <대상 폴더나 프로젝트> 뼈대`로 커밋한다. 첫 기능의 변경에 뼈대가 섞이지 않게 한다. 기획 문서가 아직 커밋되지 않았으면 먼저 따로 커밋한다.
-11. **보고**: 만든 파일 목록과 다음 할 일("`/sdd-feat <기능 설명>`으로 첫 기능 시작")을 알려준다.
+10. **커밋**: 확인받고 `main`에 `chore: <대상 폴더나 프로젝트> 세팅`으로 커밋한다. 첫 기능의 변경에 세팅 결과가 섞이지 않게 한다. 기획 문서가 아직 커밋되지 않았으면 먼저 따로 커밋한다.
+11. **보고**: 만든 파일 목록과 다음 할 일("`/sdd-feat`으로 첫 기능 시작", 로드맵이 없으면 `/sdd-feat <기능 설명>`)을 알려준다.

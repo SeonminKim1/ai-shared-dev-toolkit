@@ -1,6 +1,6 @@
 # Spring Boot 스택 규칙
 
-언어와 무관한 SDD 방법론(`.claude/skills/sdd-feat/process.md`)에 Spring Boot + Java 규칙을 더한 스택 파일이다. 소비 프로젝트의 `CLAUDE.md`가 `@.claude/stacks/spring-boot.md`로 import한다. **같은 스택의 어느 프로젝트에도 맞는 내용만** 둔다.
+언어와 무관한 SDD 방법론(`.claude/skills/sdd-feat/process.md`)에 Spring Boot + Java 규칙을 더한 스택 파일이다. 적용 프로젝트의 `CLAUDE.md`가 `@.claude/stacks/spring-boot.md`로 import한다. **같은 스택의 어느 프로젝트에도 맞는 내용만** 둔다.
 
 > 가벼운 초안이다. Gradle(Kotlin DSL)·Spotless·springdoc-openapi 기준이며, 프로젝트가 다르면 "스택 연결 값"의 명령부터 맞춘다. 아직 `sdd-init-spring-boot` 스킬이 없으므로 새 프로젝트는 start.spring.io로 만들고, `CLAUDE.md`는 `sdd-init-fastapi`의 7번 틀에서 import 경로만 바꿔 쓴다.
 

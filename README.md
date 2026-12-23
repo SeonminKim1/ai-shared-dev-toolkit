@@ -1,136 +1,116 @@
 # ai-shared-dev-toolkit
 
-1인 풀스택 개발에 쓰는 AI 자산 모음. 어느 저장소든 .claude 서브모듈로 붙여 쓴다. (Claude Code)
+**SDD(Spec-Driven Development) 기반의 1인 풀스택 개발 툴킷.** (Claude Code)
+
+코드보다 명세(spec)를 먼저 확정하고, 확정한 명세를 기준으로 구현하고 검증한다.
+
+- **명세가 기준**: 명세에 없는 동작은 추측해서 구현하지 않고, 명세를 먼저 수정한다.
+- **전 과정 지원**: 기획, 디자인, 기능 개발, 문서 정리를 `sdd-*` 명령으로 진행한다.
+- **기록 유지**: 기능마다 요구사항부터 구현 결과까지 `docs/`에 남는다.
+
+프로젝트에 `.claude` 서브모듈로 추가해 사용한다.
 
 ```sh
 git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .claude
 ```
 
-| 명령 | 하는 일 |
-|---|---|
-| [`/sdd-idea <메모>`](#-개발-흐름) | 아이디어 메모를 로드맵과 요구사항으로 정리 |
-| [`/sdd-init-fastapi`](#-개발-흐름) | 새 FastAPI 프로젝트 뼈대 생성 (첫 기능 전에 1회) |
-| [`/sdd-init-react`](#-개발-흐름) | 새 React(Vite) 프로젝트 뼈대 생성 (첫 기능 전에 1회) |
-| [`/sdd-design`](#-개발-흐름) | 화면 시안을 비교해 디자인 기준 결정 (첫 화면 전에 1회) |
-| [`/sdd-feat <기능 설명>`](#-개발-흐름) | SDD 5단계로 기능 추가·수정 (명령 하나로 진행) |
-| [`/sdd-docs`](#-개발-흐름) | 문서를 코드와 맞추고 겹친 내용 정리 (단계가 끝날 때) |
-| [`/arch-diagram <그릴 내용>`](#-arch-diagram) | 기술 로고가 들어간 아키텍처 그림을 README용 SVG로 생성 |
+- 명령과 권한 설정은 추가하면 바로 적용된다.
+- 자동 업데이트만 별도 등록이 필요하다. [hooks](hooks/README.md)를 참고한다.
+- 이미 적용된 프로젝트는 `git clone --recurse-submodules <저장소>`로 받는다.
 
-<br>
+---
 
-## 🧭 개발 흐름
+## 🧭 개발 프로세스
 
-문서(spec)를 먼저 정하고 코드를 쓰는 SDD(Spec-Driven Development) 방식이다. 1~3은 프로젝트에 한 번, 4는 기능마다, 5는 로드맵의 한 단계가 끝날 때마다 한다. `sdd-`가 붙은 명령은 이 순서에 들어가고, 붙지 않은 `/arch-diagram`은 아무 때나 따로 쓴다.
+<img src="docs/sdd-flow.svg" alt="SDD 개발 프로세스: 기획, 디자인, 기능 개발, 문서 정리를 마일스톤마다 반복하고, 기능 개발은 PRD부터 PR까지를 기능마다 반복한다. 단계별 핵심 문서와 외부 스킬을 함께 표시한다. 프로젝트 세팅은 첫 기능 개발 전에 1회" width="100%">
 
-| 순서 | 명령 | 남는 것 | 나중에 바꿀 때 |
+| 단계 | 하는 일 | 결과물 | 외부 스킬 |
 |---|---|---|---|
-| 1. 기획 | `/sdd-idea <메모>` | `docs/roadmap.md`, `CLAUDE.md` 요구사항 | `/sdd-idea <바꿀 점>` |
-| 2. 뼈대 | `/sdd-init-fastapi backend`, `/sdd-init-react console` | 기본 코드, `README.md`, `CLAUDE.md` | 다시 돌리지 않고 직접 고친다 |
-| 3. 디자인 | `/sdd-design` | `docs/ui-design.md` | `/sdd-design <바꿀 점>` |
-| 4. 기능 | `/sdd-feat <시작 문장>` → `/code-review` → PR | 코드, `docs/NNN-<기능>/`, 로드맵 체크 | `/sdd-feat <기능 이름> <바꿀 점>` |
-| 5. 문서 정리 | `/sdd-docs` | 코드와 맞춘 README·로드맵, 구조 그림 | 문서가 어긋날 때 다시 |
+| **1. 기획**<br>`/sdd-idea <아이디어>` | 아이디어를 로드맵과<br>요구사항으로 구체화 | `docs/roadmap.md`<br>`CLAUDE.md` | [grilling](https://github.com/mattpocock/skills)<br>요구사항의 빈틈을 묻는 질문 방식 |
+| **2. 디자인**<br>`/sdd-design` | 시안을 비교해<br>디자인 시스템의 기준 확정 | `docs/ui-design.md` | [frontend-design](https://github.com/anthropics/skills)<br>개성 있는 화면 시안을 만드는 기준 |
+| **3. 기능 개발**<br>`/sdd-feat <설명>` | 명세를 확정하고 구현 | `docs/NNN-<feature>/`<br>코드, PR | [기능 개발 단계](#기능-개발-단계) 참고 |
+| **4. 문서 정리**<br>`/sdd-docs` | 문서를 코드와 맞추고<br>로드맵 재검토 | 갱신된 문서<br>다음 계획 | |
 
-화면이 없으면 3을 건너뛴다. 1~3은 끝날 때마다 확인받고 `main`에 커밋한다. 4는 기능마다 브랜치와 PR을 만들고, 머지는 직접 한다.
+- **프로젝트 세팅**: 첫 기능 개발 전에 `/sdd-init-fastapi`, `/sdd-init-react`로 기본 구조와 `CLAUDE.md`를 만든다.
+- **마일스톤**: 함께 완성할 기능의 묶음. 완료하면 직접 사용해 볼 수 있는 결과가 나온다.
+- **계획 변경**: 새로 떠오른 기능은 로드맵의 다음 마일스톤에 넣는다. 우선순위나 방향이 바뀌면 `/sdd-idea`를 다시 실행한다.
+- **디자인**: `/sdd-design`은 색, 글꼴, 공통 컴포넌트의 기준을 문서로 정한다. 화면이 없거나 디자인이 바뀌지 않으면 생략한다.
+- **디자인 시스템**: 정한 기준을 공통 코드로 만드는 작업. 로드맵에 자동으로 들어가므로 `/sdd-feat`을 순서대로 실행하면 된다. 디자인을 바꿀 때도 같다.
+- **아키텍처 다이어그램**: 문서 정리 단계에서 생성하고 갱신한다. 다이어그램만 필요하면 [`/arch-diagram`](skills/arch-diagram/README.md)을 직접 실행한다.
 
-### 기능 하나의 진행 (`/sdd-feat`)
+---
 
-| 단계 | 하는 일 | 독립 리뷰 |
-|---|---|---|
-| PRD → SPEC | 무엇을, 어떻게 동작하게 할지 | SPEC 뒤 |
-| PLAN → TASK | 어떤 파일을, 어떤 순서로 바꿀지 | TASK 뒤 |
-| IMPLEMENT | 작업 하나씩 구현, 테스트, 커밋 | 위험한 작업만(최대 2개) |
-| 마무리 | README·로드맵 갱신 → `/code-review` → PR | |
+### 기능 개발 단계
 
-단계와 작업이 하나 끝날 때마다 멈추고 확인받는다. 작은 기능은 문서 리뷰를 한 번으로 줄이고, 버그·문구 수정은 바로 구현한다.
+가장 자주 반복하고, 단계마다 사용자 확인이 필요한 과정이다.
 
-```sh
-/sdd-feat                                       # 로드맵의 다음 기능
-/sdd-feat 유저가 주문을 생성한다.               # 새 기능 → docs/001-api-order-create/
-/sdd-feat api-order-create 쿠폰 필드 추가        # 기존 기능 수정
-```
+| 단계 | 정하는 것 | 독립 리뷰 | 외부 스킬 |
+|---|---|---|---|
+| **PRD**<br>`prd.md` | 왜, 무엇을 만드나 | | |
+| **SPEC**<br>`spec.md` | 어떻게 동작하나 | PRD와 SPEC | [supabase-postgres-best-practices](https://github.com/supabase/agent-skills)<br>PostgreSQL 테이블, 인덱스, 쿼리 설계 규칙<br>[mongodb-schema-design](https://github.com/mongodb/agent-skills)<br>MongoDB 문서 구조 설계 규칙 |
+| **PLAN**<br>`plan.md` | 코드 어디를 바꾸나 | | SPEC과 같음 (데이터 변경이 있을 때) |
+| **TASK**<br>`task.md` | 어떤 순서로 하나 | PLAN과 TASK | |
+| **IMPLEMENT**<br>코드, `implement.md` | 제대로 동작하나 | 위험도가<br>높은 작업만 | [tdd](https://github.com/mattpocock/skills)<br>좋은 테스트의 기준과 피할 패턴<br>[web-design-guidelines](https://github.com/vercel-labs/agent-skills)<br>React 화면의 접근성, 사용성 최종 점검 |
+| **PR** | 머지해도 되나 | `/code-review` | |
 
-문서마다 맡은 내용은 [process.md](skills/sdd-feat/process.md)의 "프로젝트 문서"에 있다. 단계마다 읽는 외부 스킬은 [외부 스킬](#-외부-스킬-vendor) 표에 있다.
+- **명령**: `/sdd-feat`만 입력하면 로드맵의 다음 기능을 시작한다. 로드맵에 없는 기능은 `/sdd-feat <설명>`, 기존 기능 수정은 `/sdd-feat <기능 이름> <변경 내용>`으로 한다.
+- **버그, 문구 수정**: 명세가 바뀌지 않으면 바로 구현한다. 동작이 달라지면 SPEC부터 시작한다.
+- **PR 머지**: 사용자가 직접 한다.
+- **더 보기**: [sdd-feat](skills/sdd-feat/README.md)에서 변경 크기별 절차, 개발 중 변경, 스택 추가 방법을 설명한다.
 
-지원 스택은 **FastAPI**(init 스킬 포함), **Spring Boot**(규칙 초안), **React**(프론트엔드, init 스킬 포함)이며, 스택 규칙은 `stacks/`에 있다.
+### 외부 스킬 관리
 
-- 단계별 설명 · 파일 구성 · 다른 언어 추가 → [skills/sdd-feat/README.md](skills/sdd-feat/README.md)
+- 원본은 `vendor/`에 있고, 각 단계가 필요한 부분만 자동으로 참조한다. 직접 실행할 필요는 없다.
+- DB와 화면 스킬은 해당 스택을 쓸 때만 참조한다. 자세한 시점은 [fastapi.md](stacks/fastapi.md), [react.md](stacks/react.md), [process.md](skills/sdd-feat/process.md)에 있다.
+- 규칙이 충돌하면 `CLAUDE.md` → 툴킷 규칙 → 외부 스킬 순으로 우선한다.
 
-<br>
+---
 
 ## 🗂️ 구조
 
-**이 저장소** (프로젝트에는 `.claude/`로 붙는다)
+**이 저장소**
 
 ```
-skills/          명령. sdd-*는 개발 흐름의 단계, arch-diagram은 따로 쓰는 도구
-stacks/          스택별 코드 규칙 (각 프로젝트 CLAUDE.md가 import)
-vendor/          외부 스킬 원본 (수정 금지, scripts/sync-vendor.sh로 갱신)
-hooks/           공용 훅 (~/.claude/settings.json에 등록)
-scripts/         이 저장소를 관리하는 스크립트
-settings.json    권한만 (uv·gradlew·gh 허용, 위험 명령 차단). 개인용
+ai-shared-dev-toolkit/
+├── skills/                   스킬 (명령)
+│   ├── sdd-idea/             1. 기획
+│   ├── sdd-design/           2. 디자인
+│   ├── sdd-init-fastapi/     프로젝트 세팅 (백엔드, 1회)
+│   ├── sdd-init-react/       프로젝트 세팅 (프론트엔드, 1회)
+│   ├── sdd-feat/             3. 기능 개발
+│   ├── sdd-docs/             4. 문서 정리
+│   └── arch-diagram/         아키텍처 다이어그램
+├── stacks/                   스택별 코드 규칙
+│   ├── fastapi.md            백엔드
+│   ├── react.md              프론트엔드
+│   └── spring-boot.md        백엔드 (초안)
+├── vendor/                   외부 스킬 원본 (수정 금지)
+├── hooks/                    자동 업데이트
+├── scripts/                  외부 스킬 업데이트
+└── settings.json             권한 설정 (개인용)
 ```
 
-**이 툴킷을 쓰는 프로젝트** (백엔드와 화면이 함께 있을 때)
+**적용 프로젝트**
 
 ```
-.claude/              이 저장소 (서브모듈)
-CLAUDE.md             여러 기능이 지킬 규칙
-README.md             소개, 실행 방법, API·화면 표
-docs/
-  roadmap.md          목표, 범위, 기능 순서, 진행 상황
-  ui-design.md        디자인 기준
-  001-<기능>/         prd, spec, plan, task, implement
-backend/              FastAPI. CLAUDE.md가 stacks/fastapi.md를 import
-console/              React. CLAUDE.md가 stacks/react.md를 import
+my-project/
+├── .claude/                  이 저장소 (서브모듈)
+├── CLAUDE.md                 프로젝트 공통 규칙
+├── README.md                 소개, 실행 방법, API·화면 표
+├── docs/                     프로젝트 문서
+│   ├── roadmap.md            목표, 범위, 마일스톤, 진행 상황
+│   ├── ui-design.md          디자인 기준
+│   └── 001-<feature>/        기능별 명세와 기록
+│       ├── prd.md            요구사항
+│       ├── spec.md           동작
+│       ├── plan.md           변경 범위
+│       ├── task.md           작업 순서
+│       └── implement.md      구현 기록
+├── backend/                  FastAPI
+└── console/                  React
 ```
 
-`docs/deploy.md`, `docs/architecture/` 같은 문서는 필요해질 때만 만든다.
-
-<br>
-
-## 📚 arch-diagram
-
-아키텍처·배포 구조 그림을 JSON 원본에서 기술 로고가 들어간 SVG로 만든다. 시퀀스·ERD 같은 그림은 로고 없이 만든다.
-
-```
-/arch-diagram <그릴 내용 또는 고칠 그림 경로>
-```
-
-필요한 프로그램 · 스크립트 직접 쓰기 · 예시 그림은 [skills/arch-diagram/README.md](skills/arch-diagram/README.md) 참고
-
-<br>
-
-## 📦 외부 스킬 (vendor)
-
-검증된 외부 스킬의 원본. 명령으로 부르지 않는다. SDD 스킬이 아래 단계에서 필요한 부분만 읽는다.
-
-| 단계 | 읽는 때 | 외부 스킬 | 쓰는 부분 | 연결된 곳 |
-|---|---|---|---|---|
-| 1. 기획 `/sdd-idea` | 질문할 때 | `grilling` | 묶어서 묻기, 추천 답 주기 | [sdd-idea](skills/sdd-idea/SKILL.md) |
-| 3. 디자인 `/sdd-design` | 시안을 만들기 전 | `frontend-design` | 전체 | [sdd-design](skills/sdd-design/SKILL.md) |
-| 4. 기능 `/sdd-feat` | 모델·DB 설계 (FastAPI + PostgreSQL) | `supabase-postgres-best-practices` | 필요한 규칙 파일만 | [fastapi.md](stacks/fastapi.md) |
-| 4. 기능 `/sdd-feat` | 모델·DB 설계 (FastAPI + MongoDB) | `mongodb-schema-design` | 필요한 규칙 파일, 포함·참조 판단 기준 | [fastapi.md](stacks/fastapi.md) |
-| 4. 기능 `/sdd-feat` | 테스트를 쓰기 전 | `tdd` | 좋은 테스트의 기준, 피할 방식 | [process.md](skills/sdd-feat/process.md) |
-| 4. 기능 `/sdd-feat` | 화면 완료 점검 (React) | `web-design-guidelines` | 점검 목록 | [react.md](stacks/react.md) |
-
-- 2. 뼈대(`/sdd-init-*`)와 5. 문서 정리(`/sdd-docs`)는 외부 스킬을 읽지 않는다.
-- 내용이 부딪히면 `CLAUDE.md` → 우리 스킬·스택 파일 → 외부 스킬 순으로 따른다.
-- 읽는 때를 바꾸려면 "연결된 곳"을 고치고 이 표도 맞춘다.
-- 출처: [anthropics/skills](https://github.com/anthropics/skills)(`frontend-design`), [mattpocock/skills](https://github.com/mattpocock/skills)(`grilling`, `tdd`), [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)(`web-design-guidelines`), [supabase/agent-skills](https://github.com/supabase/agent-skills), [mongodb/agent-skills](https://github.com/mongodb/agent-skills). 고정한 커밋과 라이선스는 [vendor.json](vendor/vendor.json)에 있다.
-
-업데이트는 이 저장소에서 한다. `main`에 머지하면 각 프로젝트로 퍼지므로 내용을 확인하고 PR로 올린다.
-
-```sh
-scripts/sync-vendor.sh                 # 바뀐 내용과 크기 보기
-scripts/sync-vendor.sh --apply tdd     # 확인한 스킬만 반영
-scripts/sync-vendor.sh --verify        # 원본 그대로인지 확인
-```
-
-<br>
-
-학습·글쓰기 스킬(`/learning-examples`, `/tistory-post`)은 [ai-shared-study-toolkit](https://github.com/SeonminKim1/ai-shared-study-toolkit)으로 옮겼다.
-
-<br>
+---
 
 ## 🔄 업데이트
 
@@ -138,23 +118,21 @@ scripts/sync-vendor.sh --verify        # 원본 그대로인지 확인
 git submodule update --remote .claude
 ```
 
-갱신 후 `.claude/`가 modified로 보이는 건 서브모듈이 가리키는 커밋이 바뀐 것이라 정상<br>
-서브모듈이 있는 프로젝트를 처음 clone할 때는 `git clone --recurse-submodules`를 사용
+업데이트 후 변경된 `.claude`를 커밋한다.
 
-Claude를 켤 때 자동으로 갱신하려면 [hooks/README.md](hooks/README.md)를 참고한다.
-
-<br>
+---
 
 ## 🤝 기여
 
-다른 프로젝트에서 쓰다가 고칠 게 생기면 그 자리에서 바로 PR을 보낸다.
+사용 중인 프로젝트의 `.claude`에서 바로 수정해 PR을 보낸다.
 
 ```sh
 cd .claude
-git switch -c improve/<내용>   # 브랜치 먼저 (안 하면 커밋 유실 위험)
-git commit -am "<설명>" && git push -u origin HEAD && gh pr create
+git switch -c improve/<내용>
+git commit -am "<설명>"
+git push -u origin HEAD && gh pr create
 ```
 
-머지한 뒤에는 `.claude`에서 `git switch main`으로 돌아온다. 다른 브랜치에 있으면 자동 갱신이 멈춘다.
+머지 후 `git switch main`으로 복귀한다. 다른 브랜치에서는 자동 업데이트가 중단된다.
 
-폴더별 작성 규칙은 [CONTRIBUTING.md](CONTRIBUTING.md) 참고
+작성 규칙과 외부 스킬 업데이트 방법은 [CONTRIBUTING.md](CONTRIBUTING.md)에 있다.

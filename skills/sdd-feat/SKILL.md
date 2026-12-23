@@ -8,10 +8,11 @@ disable-model-invocation: true
 
 이 폴더의 `process.md` 단계대로 기능을 진행하는 실행 절차다. 규칙(Grill, 문서 관리, 커밋, 진행 보고, 작업 확인)은 `process.md`가 기준이고, 여기에는 순서만 적는다.
 
-시작 전에 읽는다: `CLAUDE.md`, 이 폴더의 `process.md`, 스택 파일(`CLAUDE.md`가 import하는 `.claude/stacks/<stack>.md`의 "스택 연결 값". 모노레포면 `process.md` 파일 구성의 `CLAUDE.md` 행대로 찾는다). `src/`가 없는 새 프로젝트면 먼저 `/sdd-init-<stack>`(예: `/sdd-init-fastapi`)을 권한다. 문서는 이 폴더의 `templates/<단계>.md`로 쓴다. SPEC만 접두사로 고른다: `api-` → `spec-api.md`, `ui-` → `spec-ui.md`, `component-` → `spec-component.md`, `domain-` → `spec-domain.md`. 한 기능이 둘에 걸치면(예: API와 컴포넌트를 함께 추가) 기능을 나누자고 제안한다.
+시작 전에 읽는다: `CLAUDE.md`, 이 폴더의 `process.md`, 스택 파일(`CLAUDE.md`가 import하는 `.claude/stacks/<stack>.md`의 "스택 연결 값". 모노레포면 `process.md` 파일 구성의 `CLAUDE.md` 행대로 찾는다). 이번 기능을 넣을 코드 폴더(`src/`, 모노레포면 `backend/`·`console/` 등)가 아직 없으면 먼저 `/sdd-init-<stack>`(예: `/sdd-init-fastapi`)을 권한다. 문서는 이 폴더의 `templates/<단계>.md`로 쓴다. SPEC만 접두사로 고른다: `api-` → `spec-api.md`, `ui-` → `spec-ui.md`, `component-` → `spec-component.md`, `domain-` → `spec-domain.md`. 한 기능이 둘에 걸치면(예: API와 컴포넌트를 함께 추가) 기능을 나누자고 제안한다.
 
 ## 사용법
 ```
+/sdd-feat                                                 # 로드맵의 다음 기능
 /sdd-feat 사용자가 주문을 생성한다. 1인당 하루 10건 제한.   # 새 기능
 /sdd-feat api-order-create                                # 멈춘 단계부터 이어서
 /sdd-feat api-order-create 쿠폰 필드 추가                  # 기존 기능 수정
@@ -48,4 +49,4 @@ disable-model-invocation: true
 ## 4. 기존 기능 수정
 1. 변경 종류를 분류해 알린다: **버그·문구** → 바로 구현, `implement.md`에 변경 섹션 / **동작 변경** → `spec.md` 수정 → `plan.md`·`task.md` 변경 섹션 → 구현 / **규칙 변경** → `prd.md`부터.
 2. 문서는 문서 관리 규칙대로 덮어쓰거나 추가한다. 새로 생긴 작업만 이슈로 만든다.
-3. 서비스 전체 방향에 관한 변경이면 `CLAUDE.md` 요구사항 논의를 먼저 제안한다.
+3. 서비스 전체 방향에 관한 변경이면 `/sdd-idea`를 먼저 권한다.

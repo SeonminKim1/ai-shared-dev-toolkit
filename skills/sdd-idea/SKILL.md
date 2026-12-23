@@ -1,7 +1,7 @@
 ---
 name: sdd-idea
-description: 두서없는 아이디어 메모를 목표·범위·기능 순서를 담은 로드맵(docs/roadmap.md)과 CLAUDE.md 요구사항으로 정리하는 스킬. 새 프로젝트를 시작할 때나 큰 방향·마일스톤을 다시 짤 때 쓴다. 사용자가 직접 호출했을 때만 사용한다.
-argument-hint: <메모 또는 메모 파일 경로>
+description: 두서없는 아이디어 메모를 목표·범위·기능 순서를 담은 로드맵(docs/roadmap.md)과 CLAUDE.md 요구사항으로 정리하는 스킬. 새 프로젝트를 시작할 때, 다음 마일스톤을 정할 때, 만드는 도중 계획이 바뀔 때 쓴다. 사용자가 직접 호출했을 때만 사용한다.
+argument-hint: <메모, 메모 파일 경로, 또는 바뀐 점>
 disable-model-invocation: true
 ---
 
@@ -60,4 +60,4 @@ disable-model-invocation: true
 ## 6. 커밋과 보고
 확인받고 `main`에 `docs: 로드맵과 요구사항`(고치기면 `docs: 로드맵 조정 (<바뀐 것>)`)으로 커밋한다. 기능 브랜치에서 작업 중이면 그 브랜치에 커밋할지 `main`에 할지 묻는다.
 
-만든 문서, 가정으로 둔 것, 다음 명령을 알린다: 새 프로젝트면 화면이 있을 때 `/sdd-design` → `/sdd-init-<stack>` → 로드맵 첫 기능의 `/sdd-feat <시작 문장>`.
+만든 문서, 가정으로 둔 것, 다음 명령을 알린다: 새 프로젝트면 화면이 있을 때 `/sdd-design` → `/sdd-init-<stack>` → 로드맵 첫 기능의 `/sdd-feat <시작 문장>`. 고치기면 바로 다음 기능의 `/sdd-feat <시작 문장>`.

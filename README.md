@@ -20,35 +20,22 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 
 <br>
 
-## 🧭 개발 흐름
+## 🧭 개발 프로세스
 
-<img src="docs/sdd-flow.svg" alt="SDD 개발 흐름: 기획, 디자인, 기능, 문서 정리를 마일스톤마다 반복하고, 프로젝트 세팅은 첫 기능 개발 전에 1회" width="100%">
+<img src="docs/sdd-flow.svg" alt="SDD 개발 프로세스: 기획, 디자인, 기능 개발, 문서 정리를 마일스톤마다 반복하고, 프로젝트 세팅은 첫 기능 개발 전에 1회" width="100%">
 
 | 단계 | 명령 | 역할 | 시점 |
 |---|---|---|---|
 | 1. 기획 | `/sdd-idea <메모>` | 아이디어를 로드맵과 요구사항으로 구체화 | 마일스톤마다, 계획이 바뀔 때 |
 | 2. 디자인 | `/sdd-design` | 시안 비교 후 디자인 기준 확정 | 시작할 때, 디자인이 바뀔 때 |
 | 프로젝트 세팅 | `/sdd-init-fastapi`<br>`/sdd-init-react` | 기본 구조와 `CLAUDE.md` 생성 | 첫 기능 개발 전 1회 |
-| 3. 기능 | `/sdd-feat <설명>` | 명세 → 구현 → 리뷰 → PR | 기능마다 |
+| 3. 기능 개발 | `/sdd-feat <설명>` | 명세 → 구현 → 리뷰 → PR | 기능마다 |
 | 4. 문서 정리 | `/sdd-docs` | 문서를 코드와 일치시키고 로드맵 재검토 | 마일스톤마다 |
 
-**마일스톤**은 로드맵에서 기능을 묶은 단위로, 완료하면 직접 사용해 볼 수 있는 결과가 나온다.
-
-아키텍처 다이어그램은 `/sdd-docs`가 [`arch-diagram`](skills/arch-diagram/README.md)으로 생성하고 갱신한다. 다이어그램만 필요하면 `/arch-diagram <그릴 내용>`을 직접 실행한다.
-
-**디자인**은 화면이 없거나 바뀌는 것이 없으면 생략한다.
-
-### 지속적인 추가와 수정
-
-제품은 한 번에 완성하지 않고 마일스톤을 이어 가며 계속 추가하고 수정한다. 로드맵도 그에 맞춰 바뀐다.
-
-| 상황 | 방법 |
-|---|---|
-| 현재 기능과 무관한 추가 | 로드맵의 다음 마일스톤에 추가하고, 하던 개발을 계속 |
-| 현재 기능의 동작 변경 | 명세를 먼저 수정하고 이어서 구현 |
-| 완료한 기능 수정 | `/sdd-feat <기능 이름> <변경 내용>` |
-| 우선순위, 범위, 방향 변경 | `/sdd-idea <변경 내용>`으로 로드맵 조정 |
-| 디자인 변경 | `/sdd-design <변경 내용>` |
+- **마일스톤**: 함께 완성할 기능의 묶음. 완료하면 직접 사용해 볼 수 있는 결과가 나온다.
+- **추가와 수정**: 새로 떠오른 기능은 로드맵의 다음 마일스톤에 넣고, 완료한 기능은 `/sdd-feat <기능 이름> <변경 내용>`으로 수정한다.
+- **디자인**: 화면이 없거나 바뀌는 것이 없으면 생략한다.
+- **아키텍처 다이어그램**: 문서 정리 단계에서 생성하고 갱신한다. 다이어그램만 필요하면 [`/arch-diagram`](skills/arch-diagram/README.md)을 직접 실행한다.
 
 <br>
 
@@ -73,7 +60,7 @@ PRD → SPEC → PLAN → TASK → IMPLEMENT 순서로 진행한다.
 - 버그와 문구 수정은 명세 단계를 생략하고 바로 구현한다.
 - 머지는 사용자가 직접 한다.
 
-상세 절차와 스택 추가 방법은 [sdd-feat](skills/sdd-feat/README.md)에 있다.
+단계별 산출물, 개발 중 변경, 스택 추가 방법은 [sdd-feat](skills/sdd-feat/README.md)에 있다.
 
 <br>
 
@@ -105,7 +92,7 @@ ai-shared-dev-toolkit/
 │   ├── sdd-design/           2. 디자인
 │   ├── sdd-init-fastapi/     프로젝트 세팅 (백엔드, 1회)
 │   ├── sdd-init-react/       프로젝트 세팅 (프론트엔드, 1회)
-│   ├── sdd-feat/             3. 기능
+│   ├── sdd-feat/             3. 기능 개발
 │   ├── sdd-docs/             4. 문서 정리
 │   └── arch-diagram/         아키텍처 다이어그램
 ├── stacks/                   스택별 코드 규칙
@@ -164,9 +151,3 @@ git push -u origin HEAD && gh pr create
 머지 후 `git switch main`으로 복귀한다. 다른 브랜치에서는 자동 업데이트가 중단된다.
 
 작성 규칙과 외부 스킬 업데이트 방법은 [CONTRIBUTING.md](CONTRIBUTING.md)에 있다.
-
-<br>
-
----
-
-학습·글쓰기 스킬은 [ai-shared-study-toolkit](https://github.com/SeonminKim1/ai-shared-study-toolkit)에 있다.

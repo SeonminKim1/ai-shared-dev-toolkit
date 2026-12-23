@@ -1,42 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 236" width="840" height="236" role="img" aria-label="개발 흐름: 기획, 디자인, 기능, 문서 정리를 마일스톤마다 반복한다. 프로젝트 세팅은 첫 기능 개발 전에 한 번만 한다">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 272" width="840" height="272" role="img" aria-label="개발 프로세스: 기획, 디자인, 기능 개발, 문서 정리를 마일스톤마다 반복한다. 프로젝트 세팅은 첫 기능 개발 전에 한 번만 한다">
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; fill: #1f2328; }
-    .n { font-size: 14px; font-weight: 600; text-anchor: middle; }
-    .c { font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: middle; fill: #0969da; }
-    .l { font-size: 12px; fill: #57606a; }
-    .m { text-anchor: middle; }
-    path { fill: none; stroke: #57606a; stroke-width: 1.5; }
-    .d { stroke-dasharray: 4 3; }
+    .n { font-size: 15px; font-weight: 600; text-anchor: middle; }
+    .c { font-size: 12.5px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: middle; fill: #0969da; }
+    .t { font-size: 13px; font-weight: 600; fill: #0550ae; }
+    .l { font-size: 12px; fill: #57606a; text-anchor: middle; }
+    .step { fill: #ffffff; stroke: #54aeff; stroke-width: 1.5; }
+    .once { fill: #f6f8fa; stroke: #8c959f; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .go { fill: none; stroke: #0969da; stroke-width: 1.6; }
+    .side { fill: none; stroke: #8c959f; stroke-width: 1.6; stroke-dasharray: 5 4; }
   </style>
   <defs>
-    <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill:#57606a;stroke:none"/></marker>
+    <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#0969da"/></marker>
+    <marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8c959f"/></marker>
   </defs>
-  <rect x="0.5" y="0.5" width="839" height="235" rx="10" fill="#ffffff" stroke="#d0d7de"/>
-  <rect x="12" y="94" width="816" height="130" rx="8" fill="#ddf4ff"/>
-  <rect x="353" y="14" width="150" height="56" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-dasharray="4 3"/>
-  <text x="428" y="38" class="n">프로젝트 세팅</text>
-  <text x="428" y="57" class="c">/sdd-init-*</text>
-  <rect x="32" y="112" width="128" height="56" rx="8" fill="#ffffff" stroke="#8c959f"/>
-  <text x="96" y="136" class="n">1. 기획</text>
-  <text x="96" y="155" class="c">/sdd-idea</text>
-  <rect x="248" y="112" width="128" height="56" rx="8" fill="#ffffff" stroke="#8c959f"/>
-  <text x="312" y="136" class="n">2. 디자인</text>
-  <text x="312" y="155" class="c">/sdd-design</text>
-  <rect x="464" y="112" width="128" height="56" rx="8" fill="#ffffff" stroke="#8c959f"/>
-  <text x="528" y="136" class="n">3. 기능</text>
-  <text x="528" y="155" class="c">/sdd-feat</text>
-  <rect x="680" y="112" width="128" height="56" rx="8" fill="#ffffff" stroke="#8c959f"/>
-  <text x="744" y="136" class="n">4. 문서 정리</text>
-  <text x="744" y="155" class="c">/sdd-docs</text>
-  <path d="M160 140 H246" marker-end="url(#a)"/>
-  <path d="M376 140 H462" marker-end="url(#a)"/>
-  <path d="M592 140 H678" marker-end="url(#a)"/>
-  <text x="635" y="132" class="l m">마일스톤 완료</text>
-  <path d="M312 112 V42 H351" class="d" marker-end="url(#a)"/>
-  <path d="M503 42 H528 V110" class="d" marker-end="url(#a)"/>
-  <text x="540" y="46" class="l">첫 기능 개발 전 1회</text>
-  <path d="M511 168 V184 H545 V170" marker-end="url(#a)"/>
-  <text x="555" y="186" class="l">다음 기능</text>
-  <path d="M744 168 V208 H96 V170" marker-end="url(#a)"/>
-  <text x="312" y="201" class="l m">다음 마일스톤, 계획 변경</text>
+  <rect x="0.5" y="0.5" width="839" height="271" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <rect x="14" y="98" width="812" height="160" rx="10" fill="#f0f8ff" stroke="#b6e3ff"/>
+  <text x="30" y="121" class="t">마일스톤마다 반복</text>
+  <rect x="350" y="16" width="140" height="60" rx="10" class="once"/>
+  <text x="420" y="42" class="n">프로젝트 세팅</text>
+  <text x="420" y="62" class="c">/sdd-init-*</text>
+  <rect x="30" y="136" width="140" height="60" rx="10" class="step"/>
+  <text x="100" y="162" class="n">1. 기획</text>
+  <text x="100" y="182" class="c">/sdd-idea</text>
+  <rect x="243" y="136" width="140" height="60" rx="10" class="step"/>
+  <text x="313" y="162" class="n">2. 디자인</text>
+  <text x="313" y="182" class="c">/sdd-design</text>
+  <rect x="457" y="136" width="140" height="60" rx="10" class="step"/>
+  <text x="527" y="162" class="n">3. 기능 개발</text>
+  <text x="527" y="182" class="c">/sdd-feat</text>
+  <rect x="670" y="136" width="140" height="60" rx="10" class="step"/>
+  <text x="740" y="162" class="n">4. 문서 정리</text>
+  <text x="740" y="182" class="c">/sdd-docs</text>
+  <path d="M170 166 H241" class="go" marker-end="url(#a)"/>
+  <path d="M383 166 H455" class="go" marker-end="url(#a)"/>
+  <path d="M597 166 H668" class="go" marker-end="url(#a)"/>
+  <path d="M313 136 V54 Q313 46 321 46 H348" class="side" marker-end="url(#b)"/>
+  <path d="M490 46 H519 Q527 46 527 54 V134" class="side" marker-end="url(#b)"/>
+  <text x="596" y="50" class="l">첫 기능 개발 전 1회</text>
+  <path d="M560 136 V122 Q560 116 566 116 H574 Q580 116 580 122 V134" class="go" marker-end="url(#a)"/>
+  <text x="618" y="124" class="l">다음 기능</text>
+  <path d="M740 196 V222 Q740 230 732 230 H108 Q100 230 100 222 V198" class="go" marker-end="url(#a)"/>
+  <rect x="366" y="219" width="108" height="22" rx="11" fill="#f0f8ff"/>
+  <text x="420" y="234" class="l">다음 마일스톤</text>
 </svg>

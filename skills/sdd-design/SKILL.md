@@ -1,6 +1,6 @@
 ---
 name: sdd-design
-description: 화면 시안을 여러 개 만들어 비교하고, 고른 방향을 디자인 기준 문서(docs/ui-design.md)로 정하는 스킬. 첫 화면 기능을 만들기 전이나 전체 디자인을 바꿀 때 쓴다. 사용자가 직접 호출했을 때만 사용한다.
+description: 화면 시안을 여러 개 만들어 비교하고, 고른 방향을 디자인 기준 문서(docs/ui-design.md)로 정하는 스킬. 프로젝트를 세팅하기 전이나 디자인을 바꿀 때 쓴다. 사용자가 직접 호출했을 때만 사용한다.
 argument-hint: <원하는 분위기, 참고 서비스, 바꿀 점>
 disable-model-invocation: true
 ---
@@ -35,6 +35,6 @@ AskUserQuestion으로 한 번, 최대 3개만 묻는다. 이미 아는 것은 �
 
 ## 5. 커밋과 보고
 - 확인받고 `main`에 `docs: 화면 디자인 기준`으로 커밋한다.
-- 프로젝트가 아직 없으면(`src/` 없음) 먼저 `/sdd-init-<stack>`을 알린다.
-- 다음 명령 `/sdd-feat ui-design-system`(디자인 값과 공통 컴포넌트를 코드로)을 알린다. 로드맵에 없으면 첫 `ui-` 기능으로 넣자고 제안한다.
+- 화면 코드가 아직 없으면 먼저 `/sdd-init-<stack>`을 알린다.
+- 다음 명령을 알린다. 처음이면 `/sdd-feat ui-design-system`(디자인 값과 공통 컴포넌트를 코드로), 고치기면 `/sdd-feat ui-design-system <바뀐 점>`. 로드맵에 없으면 첫 `ui-` 기능으로 넣자고 제안한다.
 - 이미 만든 화면이 새 기준과 다르면 목록만 알린다.

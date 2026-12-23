@@ -1,6 +1,12 @@
 # ai-shared-dev-toolkit
 
-기획부터 백엔드, 프론트엔드까지 1인 풀스택 개발을 지원하는 Claude Code 스킬 모음.
+**SDD(Spec-Driven Development) 기반의 1인 풀스택 개발 툴킷.** (Claude Code)
+
+코드보다 명세(spec)를 먼저 확정하고, 확정한 명세를 기준으로 구현하고 검증한다.
+
+- **명세가 기준**: 명세에 없는 동작은 추측해서 구현하지 않고, 명세를 먼저 수정한다.
+- **전 과정 지원**: 기획, 초기화, 디자인, 기능 개발, 문서 정리를 `sdd-*` 명령으로 진행한다.
+- **기록 유지**: 기능마다 요구사항부터 구현 결과까지 `docs/`에 남는다.
 
 프로젝트에 `.claude` 서브모듈로 추가해 사용한다.
 
@@ -11,8 +17,6 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 <br>
 
 ## 🧭 개발 흐름
-
-명세(spec)를 먼저 확정하고 구현하는 SDD(Spec-Driven Development) 방식을 따른다.
 
 ```mermaid
 flowchart LR
@@ -43,7 +47,9 @@ flowchart LR
 
 <br>
 
-## 🔨 기능 개발
+## 🔨 기능 개발 (SDD 5단계)
+
+PRD → SPEC → PLAN → TASK → IMPLEMENT 순서로 진행한다.
 
 ```sh
 /sdd-feat                                  # 로드맵의 다음 기능
@@ -53,8 +59,8 @@ flowchart LR
 
 | 단계 | 내용 | 독립 리뷰 |
 |---|---|---|
-| PRD → SPEC | 요구사항과 동작 정의 | SPEC 작성 후 |
-| PLAN → TASK | 변경 범위와 작업 순서 설계 | TASK 작성 후 |
+| PRD, SPEC | 요구사항과 동작 정의 | SPEC 작성 후 |
+| PLAN, TASK | 변경 범위와 작업 순서 설계 | TASK 작성 후 |
 | IMPLEMENT | 작업 단위로 구현, 테스트, 커밋 | 위험도가 높은 작업만 |
 | 완료 | `/code-review` 후 PR 생성 | |
 

@@ -1,10 +1,10 @@
 # React 스택 규칙
 
-언어와 무관한 SDD 방법론(`.claude/skills/sdd-feat/process.md` 또는 `.claude/skills/sdd-speckit/process.md`)에 React + TypeScript(Vite) 프론트엔드 규칙을 더한 스택 파일이다. 소비 프로젝트의 `CLAUDE.md`가 `@.claude/stacks/react.md`로 import한다. **같은 스택의 어느 프로젝트에도 맞는 내용만** 둔다. 이 프로젝트에만 해당하는 화면·요구사항·스타일링 방식은 `CLAUDE.md`에 둔다.
+언어와 무관한 SDD 방법론(`.claude/skills/sdd-feat/process.md`)에 React + TypeScript(Vite) 프론트엔드 규칙을 더한 스택 파일이다. 소비 프로젝트의 `CLAUDE.md`가 `@.claude/stacks/react.md`로 import한다. **같은 스택의 어느 프로젝트에도 맞는 내용만** 둔다. 이 프로젝트에만 해당하는 화면·요구사항·스타일링 방식은 `CLAUDE.md`에 둔다.
 
 > Vite + React + TypeScript, npm, oxlint·Prettier, Vitest·React Testing Library 기준이다.
 
-- **SDD**: 기능 추가·수정은 `/sdd-feat`(`.claude/skills/sdd-feat/process.md`) 또는 `/sdd-speckit-specify`부터(`.claude/skills/sdd-speckit/process.md`) 진행한다. 기능 문서가 `docs/NNN-<feature-name>/`에 있으면 sdd-feat, `specs/NNN-<이름>/`에 있으면 sdd-speckit 방식이다. spec 없이 구현하지 않고, spec·plan에 없는 상황은 추측하지 말고 묻는다.
+- **SDD**: 기능 추가·수정은 `/sdd-feat`(`.claude/skills/sdd-feat/process.md`)으로 진행하고, 기능 문서는 `docs/NNN-<feature-name>/`에 둔다. spec 없이 구현하지 않고, spec·plan에 없는 상황은 추측하지 말고 묻는다.
 - **새 프로젝트**: `src/`가 없으면 `/sdd-init-react`로 먼저 뼈대를 만든다.
 - **기능 접두사**: 화면·UI 기능은 `ui-`, 화면 없는 순수 로직·데이터 모델은 `domain-`, 빌드 타임 스크립트·Worker는 `component-`. 백엔드 API를 함께 만들면 그 API는 백엔드 스택 프로젝트에서 `api-`로 다룬다.
 

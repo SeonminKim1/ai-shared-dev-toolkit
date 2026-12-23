@@ -1,4 +1,4 @@
-# arch-diagram
+# sdd-arch-diagram
 
 기술 로고가 들어간 아키텍처 그림을 JSON 원본에서 SVG로 만드는 스킬.
 
@@ -6,14 +6,14 @@
 
 ## 사용
 ```
-/arch-diagram 이 프로젝트의 배포 구조
-/arch-diagram docs/architecture/overview.json 에 Redis 추가
+/sdd-arch-diagram 이 프로젝트의 배포 구조
+/sdd-arch-diagram docs/architecture/overview.json 에 Redis 추가
 ```
 
 스크립트만 직접 써도 된다.
 ```sh
-.claude/skills/arch-diagram/scripts/build.sh docs/architecture/overview.json          # overview.svg
-.claude/skills/arch-diagram/scripts/build.sh docs/architecture/overview.json --png    # PNG도 남김 (--html: 클릭해 보는 버전)
+.claude/skills/sdd-arch-diagram/scripts/build.sh docs/architecture/overview.json          # overview.svg
+.claude/skills/sdd-arch-diagram/scripts/build.sh docs/architecture/overview.json --png    # PNG도 남김 (--html: 클릭해 보는 버전)
 ```
 
 ## 필요한 것

@@ -1,5 +1,5 @@
 ---
-name: arch-diagram
+name: sdd-arch-diagram
 description: 기술 로고가 들어간 아키텍처·배포 구조 그림을 README·문서용 SVG로 만든다. 시퀀스·ERD·상태·워크플로 같은 로고 없는 그림도 같은 스타일로 만든다. "아키텍처 그림 그려줘", "구성도 만들어줘", "배포 구조 그림"이라고 하거나 기존 그림을 다시 그리거나 고칠 때 사용.
 argument-hint: <그릴 내용 또는 고칠 그림 경로>
 ---

@@ -1,6 +1,6 @@
 ---
 name: sdd-idea
-description: 두서없는 아이디어 메모를 로드맵(docs/roadmap.md: 목표, 범위, 기능 순서)과 CLAUDE.md 요구사항으로 정리하는 스킬. 새 프로젝트를 시작할 때나 큰 방향·단계를 다시 짤 때 쓴다. 사용자가 직접 호출했을 때만 사용한다.
+description: 두서없는 아이디어 메모를 목표·범위·기능 순서를 담은 로드맵(docs/roadmap.md)과 CLAUDE.md 요구사항으로 정리하는 스킬. 새 프로젝트를 시작할 때나 큰 방향·단계를 다시 짤 때 쓴다. 사용자가 직접 호출했을 때만 사용한다.
 argument-hint: <메모 또는 메모 파일 경로>
 disable-model-invocation: true
 ---

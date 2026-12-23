@@ -22,13 +22,26 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 
 문서(spec)를 먼저 정하고 코드를 쓰는 SDD(Spec-Driven Development) 방식이다. 1~3은 프로젝트에 한 번, 4는 기능마다, 5는 로드맵의 한 단계가 끝날 때마다 한다. `sdd-`가 붙은 명령은 이 순서에 들어가고, 붙지 않은 `/arch-diagram`은 아무 때나 따로 쓴다.
 
-| 순서 | 명령 | 남는 문서 |
+| 순서 | 명령 | 남는 것 | 나중에 바꿀 때 |
+|---|---|---|---|
+| 1. 기획 | `/sdd-idea <메모>` | `docs/roadmap.md`, `CLAUDE.md` 요구사항 | `/sdd-idea <바꿀 점>` |
+| 2. 뼈대 | `/sdd-init-fastapi backend`, `/sdd-init-react console` | 기본 코드, `README.md`, `CLAUDE.md` | 다시 돌리지 않고 직접 고친다 |
+| 3. 디자인 | `/sdd-design` | `docs/ui-design.md` | `/sdd-design <바꿀 점>` |
+| 4. 기능 | `/sdd-feat <시작 문장>` → `/code-review` → PR | 코드, `docs/NNN-<기능>/`, 로드맵 체크 | `/sdd-feat <기능 이름> <바꿀 점>` |
+| 5. 문서 정리 | `/sdd-docs` | 코드와 맞춘 README·로드맵, 구조 그림 | 문서가 어긋날 때 다시 |
+
+화면이 없으면 3을 건너뛴다. 1~3은 끝날 때마다 확인받고 `main`에 커밋한다. 4는 기능마다 브랜치와 PR을 만들고, 머지는 직접 한다.
+
+### 기능 하나의 진행 (`/sdd-feat`)
+
+| 단계 | 하는 일 | 독립 리뷰 |
 |---|---|---|
-| 1. 기획 | `/sdd-idea <메모>` | `docs/roadmap.md`, `CLAUDE.md` 요구사항 |
-| 2. 뼈대 | `/sdd-init-fastapi backend`, `/sdd-init-react console` | `README.md`, `CLAUDE.md` |
-| 3. 디자인 | `/sdd-design` | `docs/ui-design.md` |
-| 4. 기능 | `/sdd-feat <시작 문장>` → `/code-review` → PR | `docs/NNN-<기능>/`, 로드맵 체크 |
-| 5. 문서 정리 | `/sdd-docs` | README·로드맵을 코드와 맞춤, 구조 그림 |
+| PRD → SPEC | 무엇을, 어떻게 동작하게 할지 | SPEC 뒤 |
+| PLAN → TASK | 어떤 파일을, 어떤 순서로 바꿀지 | TASK 뒤 |
+| IMPLEMENT | 작업 하나씩 구현, 테스트, 커밋 | 위험한 작업만(최대 2개) |
+| 마무리 | README·로드맵 갱신 → `/code-review` → PR | |
+
+단계와 작업이 하나 끝날 때마다 멈추고 확인받는다. 작은 기능은 문서 리뷰를 한 번으로 줄이고, 버그·문구 수정은 바로 구현한다.
 
 ```sh
 /sdd-feat                                       # 로드맵의 다음 기능
@@ -41,6 +54,37 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 지원 스택은 **FastAPI**(init 스킬 포함), **Spring Boot**(규칙 초안), **React**(프론트엔드, init 스킬 포함)이며, 스택 규칙은 `stacks/`에 있다.
 
 - 단계별 설명 · 파일 구성 · 다른 언어 추가 → [skills/sdd-feat/README.md](skills/sdd-feat/README.md)
+
+<br>
+
+## 🗂️ 구조
+
+**이 저장소** (프로젝트에는 `.claude/`로 붙는다)
+
+```
+skills/          명령. sdd-*는 개발 흐름의 단계, arch-diagram은 따로 쓰는 도구
+stacks/          스택별 코드 규칙 (각 프로젝트 CLAUDE.md가 import)
+vendor/          외부 스킬 원본 (수정 금지, scripts/sync-vendor.sh로 갱신)
+hooks/           공용 훅 (~/.claude/settings.json에 등록)
+scripts/         이 저장소를 관리하는 스크립트
+settings.json    권한만 (uv·gradlew·gh 허용, 위험 명령 차단). 개인용
+```
+
+**이 툴킷을 쓰는 프로젝트** (백엔드와 화면이 함께 있을 때)
+
+```
+.claude/              이 저장소 (서브모듈)
+CLAUDE.md             여러 기능이 지킬 규칙
+README.md             소개, 실행 방법, API·화면 표
+docs/
+  roadmap.md          목표, 범위, 기능 순서, 진행 상황
+  ui-design.md        디자인 기준
+  001-<기능>/         prd, spec, plan, task, implement
+backend/              FastAPI. CLAUDE.md가 stacks/fastapi.md를 import
+console/              React. CLAUDE.md가 stacks/react.md를 import
+```
+
+`docs/deploy.md`, `docs/architecture/` 같은 문서는 필요해질 때만 만든다.
 
 <br>
 
@@ -111,12 +155,6 @@ git switch -c improve/<내용>   # 브랜치 먼저 (안 하면 커밋 유실 �
 git commit -am "<설명>" && git push -u origin HEAD && gh pr create
 ```
 
-```
-skills/<이름>/   스킬 (SKILL.md + 전용 hooks/, scripts/).
-stacks/          스택별 코드 규칙 (각 프로젝트 CLAUDE.md가 import)
-vendor/          외부 스킬 원본 (수정 금지, scripts/sync-vendor.sh로 갱신)
-hooks/           공용 훅 (~/.claude/settings.json에 등록)
-settings.json    권한만 (uv·gradlew·gh 허용, 위험 명령 차단). 개인용
-```
+머지한 뒤에는 `.claude`에서 `git switch main`으로 돌아온다. 다른 브랜치에 있으면 자동 갱신이 멈춘다.
 
 폴더별 작성 규칙은 [CONTRIBUTING.md](CONTRIBUTING.md) 참고

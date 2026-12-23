@@ -34,7 +34,7 @@ SDD(Spec-Driven Development)는 "무엇을, 어떻게 만들지"를 문서(spec)
 |---|---|---|
 | `skills/sdd-feat/process.md` | 공통 | 방법론: 단계별 기준, Grill(질문 규칙), 문서 관리·커밋 규칙 |
 | `skills/sdd-feat/templates/` | 공통 | 단계별 문서 템플릿 (spec은 `api-`·`ui-`·`component-`·`domain-` 접두사별) |
-| `skills/sdd-feat/tracker-github.md` | 공통 | GitHub Project 이슈·상태·PR 연동 (`CLAUDE.md`에 owner·번호가 있을 때만) |
+| `skills/sdd-feat/tracker-github.md` | 공통 | GitHub Project 이슈·상태 연동(`CLAUDE.md`에 owner·번호가 있을 때만)과 PR 생성(항상) |
 | `vendor/` | 공통 | 외부 스킬 원본. 읽는 때는 `process.md` "외부 스킬"과 스택 파일에 정한다 |
 | `skills/sdd-idea/`, `skills/sdd-design/` | 공통 | 기능을 시작하기 전의 기획(로드맵)과 디자인 기준 |
 | `skills/sdd-docs/` | 공통 | 단계가 끝난 뒤 문서 정리 |

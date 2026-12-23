@@ -22,11 +22,12 @@ description: 빈 프로젝트에 FastAPI + Python(uv) 백엔드 뼈대와 SDD용
 - `README.md`(8번): 루트 하나에 `## <폴더>` 섹션(실행·환경 변수·API/화면 표)으로 더한다. 명령은 `cd <폴더> && ...`로 쓴다. 템플릿이 대상 폴더에 만든 `README.md`는 지운다.
 
 1. **확인**: 저장소 루트의 `.claude/stacks/fastapi.md`와 `.claude/skills/sdd-feat/`·`.claude/skills/sdd-speckit/`가 있는지 본다. 없으면 `.claude` 서브모듈이 초기화되지 않은 것이므로 `git submodule update --init`을 안내하고 멈춘다. 대상 폴더에 `src/`가 이미 있으면 덮어쓰지 말고 무엇을 할지 묻는다.
-2. **질문 한 번에 하기**(AskUserQuestion, 루트 `CLAUDE.md`·문서에 이미 정해진 값은 묻지 않고 쓴다): SDD 방식(`sdd-speckit` (Recommended): spec-kit 단계·산출물 / `sdd-feat`: PRD → SPEC → PLAN → TASK → IMPLEMENT) / 서비스 한 줄 설명 / DB(MongoDB, PostgreSQL, 없음) / 연동할 외부 시스템(없음 가능) / 이슈 트래커: GitHub Project owner·Project 번호(없음 가능. 있으면 `gh project view <번호> --owner <owner>`로 제목 확인).
+2. **질문 한 번에 하기**(AskUserQuestion, 루트 `CLAUDE.md`·문서에 이미 정해진 값은 묻지 않고 쓴다): SDD 방식(`sdd-speckit` (Recommended): spec-kit 단계·산출물 / `sdd-feat`: PRD → SPEC → PLAN → TASK → IMPLEMENT) / 서비스 한 줄 설명 / DB(MongoDB, PostgreSQL, 둘 다, 없음) / 연동할 외부 시스템(없음 가능) / 이슈 트래커: GitHub Project owner·Project 번호(없음 가능. 있으면 `gh project view <번호> --owner <owner>`로 제목 확인).
 3. **uv 프로젝트 생성**
    - `uv init --bare --python 3.11` (이미 `pyproject.toml`이 있으면 생략)
    - `uv add fastapi uvicorn` / `uv add --dev ruff pytest pytest-asyncio httpx2` (최신 Starlette의 TestClient는 `httpx2`를 쓴다)
-   - DB 드라이버: MongoDB → `uv add pymongo`, PostgreSQL → `uv add sqlalchemy asyncpg`
+   - DB 드라이버: MongoDB → `uv add pymongo`, PostgreSQL → `uv add "sqlalchemy[asyncio]" asyncpg`. 둘 다면 모두
+   - DB가 있으면 `uv add --dev testcontainers` (repository 테스트용, 실행할 때 Docker 필요)
    - `pyproject.toml`에 추가:
      ```toml
      [tool.uv]
@@ -43,7 +44,8 @@ description: 빈 프로젝트에 FastAPI + Python(uv) 백엔드 뼈대와 SDD용
    - `files/my_exception.py` → `src/core/exception/my_exception.py`
    - `files/main.py` → `src/main.py`
    - `files/test_main.py` → `tests/test_main.py` (스모크 테스트)
-   - `src/core/db/<db>.py`: 선택한 DB의 연결 모듈. 접속 정보는 환경 변수에서 읽고 기본값은 localhost. DB가 없으면 생략.
+   - DB가 있으면 고른 DB의 `files/db_postgres.py`·`files/db_mongo.py` → `tests/`, `tests/conftest.py`에 `pytest_plugins = ["tests.db_postgres", "tests.db_mongo"]`(고른 것만)
+   - `src/core/db/<db>.py`: 선택한 DB의 연결 모듈(둘 다면 하나씩). 접속 정보는 환경 변수에서 읽고 기본값은 localhost. DB가 없으면 생략.
    - 외부 시스템이 있으면 `src/services/<name>_service.py`에 빈 래퍼 클래스 하나.
 6. **`.gitignore`**: `__pycache__/`, `*.py[oc]`, `.venv`, `.env`, `.ruff_cache/`, `.pytest_cache/`
 7. **`CLAUDE.md`** (2번 답변으로 채운다)
@@ -73,7 +75,7 @@ description: 빈 프로젝트에 FastAPI + Python(uv) 백엔드 뼈대와 SDD용
    <서비스 한 줄 설명>
 
    ## 요구 사항
-   - Python 3.11+, uv, <DB>, <외부 시스템>
+   - Python 3.11+, uv, <DB>, <외부 시스템>, Docker(DB가 있으면 테스트용)
 
    ## 실행
    git submodule update --init   # .claude (ai-shared-dev-toolkit)

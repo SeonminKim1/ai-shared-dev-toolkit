@@ -70,7 +70,7 @@ contracts는 기능 접두사로 고른다: `api-` → `contract-api.md`(엔드�
 
 ## sdd-feat와의 관계
 
-두 방식은 독립이다. 한 프로젝트에서는 하나만 쓴다(문서 위치로 구분: `docs/<feature>/` → `sdd-feat`, `specs/NNN-*/` → `sdd-speckit`). `sdd-feat` 문서를 옮길 때의 대응:
+두 방식은 독립이다. 한 프로젝트에서는 하나만 쓴다(문서 위치로 구분: `docs/NNN-<feature>/` → `sdd-feat`, `specs/NNN-*/` → `sdd-speckit`). `sdd-feat` 문서를 옮길 때의 대응:
 
 | sdd-feat | sdd-speckit |
 |---|---|

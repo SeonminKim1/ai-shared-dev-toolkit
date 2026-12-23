@@ -22,7 +22,7 @@ SDD 방법론(`process.md`)의 단계에서 스택마다 달라지는 값이다.
 | **데이터 변경** | 정적 데이터 파일(`public/` 아래 JSON 등)의 구조, `localStorage`·`IndexedDB`의 키와 형식, 이미 저장된 데이터와의 호환(버전 키 등) |
 | **엣지 케이스** | 탭 전환·백그라운드에서 타이머·애니메이션, 새로고침·뒤로가기 때 진행 상태, 언마운트 뒤 도착한 비동기 결과, 연타·중복 클릭, 느린 네트워크·오프라인, 360px 폭·키보드 조작. 코드에서는 effect cleanup(타이머·구독 해제), `AbortController`, 상태 전이를 reducer 한 곳에 모으는 방식으로 지킨다 |
 | **README 갱신 대상** | README의 화면 표(경로, 설명) |
-| **추가 완료 항목** | `npm run preview`로 빌드 결과 확인, 모바일 폭(360px)과 데스크톱에서 레이아웃 확인, 브라우저 콘솔에 에러·경고 없음 |
+| **추가 완료 항목** | `npm run preview`로 빌드 결과 확인, 모바일 폭(360px)과 데스크톱에서 레이아웃 확인, 브라우저 콘솔에 에러·경고 없음, 바뀐 화면 파일을 `.claude/vendor/web-design-guidelines/references/command.md`로 한 번 점검(이 파일과 `CLAUDE.md`가 우선. 고치지 않은 지적은 이유를 기록) |
 
 ## TypeScript 규칙
 - 패키지 관리·스크립트 실행은 `npm`만 쓴다(`yarn`/`pnpm` 혼용 금지). lint는 Vite 템플릿 기본 linter(지금은 oxlint), 포맷은 Prettier만 쓴다.

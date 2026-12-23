@@ -14,6 +14,7 @@
 | `.claude/skills/sdd-feat/process.md` | 공통 | SDD 방법론: 단계별 기준, Grill, 문서 관리·커밋 규칙 (이 파일) |
 | `.claude/skills/sdd-feat/` | 공통 | `/sdd-feat` 실행 절차(`SKILL.md`), 단계별 문서 템플릿(`templates/`), 이슈 트래커 명령(`tracker-github.md`) |
 | `.claude/stacks/<stack>.md` | 스택 | 그 스택의 코드 규칙과 아래 "스택 연결 값". 같은 스택의 어느 프로젝트에도 맞는 내용만 |
+| `.claude/vendor/<name>/` | 공통 | 외부 스킬 원본(수정 금지). 아래 "외부 스킬"에 정한 때만 읽는다 |
 | `.claude/skills/sdd-init-<stack>/` | 스택 | 새 프로젝트 생성 스킬과 기본 코드 |
 | `CLAUDE.md` | 프로젝트 | 이 프로젝트에만 맞는 것: 개요, 고유 모듈, 서비스 요구사항. 스택 파일을 `@import`. 모노레포면 루트 `CLAUDE.md`의 "저장소 구성" 표가 폴더별 `CLAUDE.md`(스택 import)를 가리키고, 기능이 걸린 폴더의 것을 읽는다 |
 | `README.md` | 프로젝트 | 사람용: 소개, 실행 방법, 환경 변수, 스택 연결 값의 README 갱신 대상(API 목록, 화면 목록 등) |
@@ -37,6 +38,14 @@
 | **동작 확인 방법** | 기능을 직접 실행해 확인하는 곳(API 호출, 브라우저 등) |
 | **README 갱신 대상** | 기능이 끝날 때 README에서 갱신할 표(API 목록, 화면 목록 등) |
 | **추가 완료 항목** | 스택에만 있는 완료 체크리스트 항목 |
+
+### 외부 스킬
+`.claude/vendor/`의 파일은 자동으로 실행되지 않습니다. 아래에 정한 때에 정한 부분만 읽습니다. 내용이 다르면 `CLAUDE.md` → 스택 파일·이 파일 → 외부 스킬 순으로 따릅니다.
+
+| 읽는 때 | 파일 | 쓰는 부분 |
+|---|---|---|
+| IMPLEMENT에서 테스트를 쓰기 전 | `.claude/vendor/tdd/SKILL.md`, `tests.md` | "What a good test is"와 "Anti-patterns"만. 작업 순서는 `task.md`, 가짜로 바꿀 대상은 스택 파일을 따르고, 테스트 위치를 따로 묻지 않는다 |
+| 스택 파일이 정한 때(DB 설계, 화면 점검 등) | 스택 파일에 적힌 파일 | 스택 파일에 적힌 대로 |
 
 ## 한눈에 보기
 기능 하나당 `docs/NNN-<feature-name>/` 폴더 하나에 아래 문서를 차례로 만듭니다. `<feature-name>`은 kebab-case에 접두사를 붙입니다: HTTP API `api-`, 화면·UI `ui-`, 백그라운드 컴포넌트 `component-`, 도메인 모델만 정의 `domain-`. `NNN`은 `docs/`에 있는 가장 큰 번호 + 1(3자리, 처음은 `001`)로 만든 순서를 나타냅니다. 브랜치·커밋 scope·명령 인자에는 번호 없는 `<feature-name>`을 씁니다.
@@ -168,3 +177,4 @@ PRD·SPEC·PLAN·TASK 문서를 쓴 뒤, 그리고 IMPLEMENT의 작업 하나를
 
 **Grill 체크리스트** (질문하지 않음)
 - spec의 에러 케이스마다 테스트가 있는가? spec과 달라진 점이 기록됐는가?
+- 테스트의 기대값이 구현을 따라 계산한 값이 아니라 spec에서 온 값인가? 가짜 객체가 실제와 다르게 동작하지 않는가?

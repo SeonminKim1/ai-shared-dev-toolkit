@@ -36,7 +36,7 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 /sdd-feat api-order-create 쿠폰 필드 추가        # 기존 기능 수정
 ```
 
-문서마다 맡은 내용은 [process.md](skills/sdd-feat/process.md)의 "프로젝트 문서"에 있다.
+문서마다 맡은 내용은 [process.md](skills/sdd-feat/process.md)의 "프로젝트 문서"에 있다. 단계마다 읽는 외부 스킬은 [외부 스킬](#-외부-스킬-vendor) 표에 있다.
 
 지원 스택은 **FastAPI**(init 스킬 포함), **Spring Boot**(규칙 초안), **React**(프론트엔드, init 스킬 포함)이며, 스택 규칙은 `stacks/`에 있다.
 
@@ -58,16 +58,21 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 
 ## 📦 외부 스킬 (vendor)
 
-검증된 외부 스킬의 원본. 명령으로 부르지 않고, SDD 스킬이 필요한 단계에서만 읽는다.
+검증된 외부 스킬의 원본. 명령으로 부르지 않는다. SDD 스킬이 아래 단계에서 필요한 부분만 읽는다.
 
-| 스킬 | 출처 | 쓰는 때 |
-|---|---|---|
-| `tdd` | [mattpocock/skills](https://github.com/mattpocock/skills) | `/sdd-feat` 구현에서 테스트를 쓸 때 |
-| `web-design-guidelines` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | React 화면을 완료하기 전 점검 |
-| `supabase-postgres-best-practices` | [supabase/agent-skills](https://github.com/supabase/agent-skills) | FastAPI + PostgreSQL의 스키마·쿼리를 정할 때 |
-| `mongodb-schema-design` | [mongodb/agent-skills](https://github.com/mongodb/agent-skills) | FastAPI + MongoDB의 문서 구조를 정할 때 |
-| `frontend-design` | [anthropics/skills](https://github.com/anthropics/skills) | `/sdd-design`에서 시안을 만들 때 |
-| `grilling` | [mattpocock/skills](https://github.com/mattpocock/skills) | `/sdd-idea`에서 질문할 때 |
+| 단계 | 읽는 때 | 외부 스킬 | 쓰는 부분 | 연결된 곳 |
+|---|---|---|---|---|
+| 1. 기획 `/sdd-idea` | 질문할 때 | `grilling` | 묶어서 묻기, 추천 답 주기 | [sdd-idea](skills/sdd-idea/SKILL.md) |
+| 3. 디자인 `/sdd-design` | 시안을 만들기 전 | `frontend-design` | 전체 | [sdd-design](skills/sdd-design/SKILL.md) |
+| 4. 기능 `/sdd-feat` | DB 설계 (FastAPI + PostgreSQL) | `supabase-postgres-best-practices` | 필요한 규칙 파일만 | [fastapi.md](stacks/fastapi.md) |
+| 4. 기능 `/sdd-feat` | DB 설계 (FastAPI + MongoDB) | `mongodb-schema-design` | 필요한 규칙 파일, 포함·참조 판단 기준 | [fastapi.md](stacks/fastapi.md) |
+| 4. 기능 `/sdd-feat` | 테스트를 쓰기 전 | `tdd` | 좋은 테스트의 기준, 피할 방식 | [process.md](skills/sdd-feat/process.md) |
+| 4. 기능 `/sdd-feat` | 화면 완료 점검 (React) | `web-design-guidelines` | 점검 목록 | [react.md](stacks/react.md) |
+
+- 2. 뼈대(`/sdd-init-*`)와 5. 문서 정리(`/sdd-docs`)는 외부 스킬을 읽지 않는다.
+- 내용이 부딪히면 `CLAUDE.md` → 우리 스킬·스택 파일 → 외부 스킬 순으로 따른다.
+- 읽는 때를 바꾸려면 "연결된 곳"을 고치고 이 표도 맞춘다.
+- 출처: [anthropics/skills](https://github.com/anthropics/skills)(`frontend-design`), [mattpocock/skills](https://github.com/mattpocock/skills)(`grilling`, `tdd`), [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)(`web-design-guidelines`), [supabase/agent-skills](https://github.com/supabase/agent-skills), [mongodb/agent-skills](https://github.com/mongodb/agent-skills). 고정한 커밋과 라이선스는 [vendor.json](vendor/vendor.json)에 있다.
 
 업데이트는 이 저장소에서 한다. `main`에 머지하면 각 프로젝트로 퍼지므로 내용을 확인하고 PR로 올린다.
 

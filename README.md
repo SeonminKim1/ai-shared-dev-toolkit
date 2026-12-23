@@ -13,6 +13,7 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 | [`/sdd-speckit-specify <기능 설명>`](#-sdd) | spec-kit 기반 SDD로 기능 추가·수정 (이후 단계마다 `/sdd-speckit-<단계>`) |
 | [`/sdd-feat <기능 설명>`](#-sdd) | 자체 5단계 SDD로 기능 추가·수정 (명령 하나로 진행) |
 | [`/learning-examples <라이브러리>`](#-learning-examples) | 라이브러리 학습용 예제를 계획하고 단계별로 작성 |
+| [`/arch-diagram <그릴 내용>`](#-arch-diagram) | 기술 로고가 들어간 아키텍처 그림을 README용 SVG로 생성 |
 | [`/tistory-post <slug>`](#-tistory-post) | 소재로 티스토리 붙여넣기용 글 생성 (개인용, macOS) |
 
 <br>
@@ -59,6 +60,18 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 ```
 /learning-examples <라이브러리>
 ```
+
+<br>
+
+## 📚 arch-diagram
+
+아키텍처·배포 구조 그림을 JSON 원본에서 기술 로고가 들어간 SVG로 만든다. 시퀀스·ERD 같은 그림은 로고 없이 만든다.
+
+```
+/arch-diagram <그릴 내용 또는 고칠 그림 경로>
+```
+
+필요한 프로그램 · 스크립트 직접 쓰기 · 예시 그림은 [skills/arch-diagram/README.md](skills/arch-diagram/README.md) 참고
 
 <br>
 

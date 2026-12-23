@@ -78,7 +78,7 @@ description: 빈 프로젝트에 FastAPI + Python(uv) 백엔드 기본 구조와
    # <프로젝트 이름>
    <서비스 한 줄 설명>
 
-   ## 요구 사항
+   ## 실행 환경
    - Python 3.11+, uv, <DB>, <외부 시스템>, Docker(DB가 있으면 테스트용)
 
    ## 실행

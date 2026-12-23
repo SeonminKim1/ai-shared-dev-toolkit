@@ -49,7 +49,7 @@ description: 빈 프로젝트에 React + TypeScript(Vite) 프론트엔드 기본
    # <서비스 이름>
    <서비스 한 줄 설명>
 
-   ## 요구 사항
+   ## 실행 환경
    - Node.js 20.19+ (또는 22.12+), npm
 
    ## 실행

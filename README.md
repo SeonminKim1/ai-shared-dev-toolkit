@@ -26,11 +26,11 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 
 | 단계 | 명령 | 역할 | 시점 |
 |---|---|---|---|
-| 1. 기획 | `/sdd-idea <메모>` | 아이디어를 로드맵과 요구사항으로 구체화 | 프로젝트 시작 |
+| 1. 기획 | `/sdd-idea <메모>` | 아이디어를 로드맵(마일스톤)과 요구사항으로 구체화 | 프로젝트 시작 |
 | 2. 초기화 | `/sdd-init-fastapi`<br>`/sdd-init-react` | 프로젝트 구조, 기본 코드, `CLAUDE.md` 생성 | 프로젝트 시작 |
 | 3. 디자인 | `/sdd-design` | 시안 비교 후 디자인 기준 확정 | 첫 화면 개발 전 |
 | 4. 기능 | `/sdd-feat <설명>` | 명세 → 구현 → 리뷰 → PR | 기능마다 |
-| 5. 문서 정리 | `/sdd-docs` | 문서와 아키텍처 다이어그램을 코드와 일치시킴 | 로드맵 단계 완료 시 |
+| 5. 문서 정리 | `/sdd-docs` | 문서와 아키텍처 다이어그램을 코드와 일치시킴 | 마일스톤 완료 시 |
 
 아키텍처 다이어그램은 `/sdd-docs`가 [`arch-diagram`](skills/arch-diagram/README.md)으로 생성하고 갱신한다. 다이어그램만 필요하면 `/arch-diagram <그릴 내용>`을 직접 실행한다.
 
@@ -46,7 +46,7 @@ PRD → SPEC → PLAN → TASK → IMPLEMENT 순서로 진행한다.
 
 ```sh
 /sdd-feat                                  # 로드맵의 다음 기능
-/sdd-feat 유저가 주문을 생성한다.          # 새 기능
+/sdd-feat 사용자가 주문을 생성한다.        # 새 기능
 /sdd-feat api-order-create 쿠폰 필드 추가   # 기존 기능 수정
 ```
 
@@ -95,7 +95,7 @@ scripts/        외부 스킬 업데이트
 settings.json   권한 설정 (개인용)
 ```
 
-**적용한 프로젝트**
+**적용 프로젝트**
 
 ```
 .claude/            이 저장소

@@ -1,6 +1,6 @@
 # FastAPI 스택 규칙
 
-언어와 무관한 SDD 방법론(`.claude/skills/sdd-feat/process.md`)에 FastAPI + Python 규칙을 더한 스택 파일이다. 소비 프로젝트의 `CLAUDE.md`가 `@.claude/stacks/fastapi.md`로 import한다. **같은 스택의 어느 프로젝트에도 맞는 내용만** 둔다. 이 프로젝트에만 해당하는 모듈·요구사항은 `CLAUDE.md`에 둔다.
+언어와 무관한 SDD 방법론(`.claude/skills/sdd-feat/process.md`)에 FastAPI + Python 규칙을 더한 스택 파일이다. 적용 프로젝트의 `CLAUDE.md`가 `@.claude/stacks/fastapi.md`로 import한다. **같은 스택의 어느 프로젝트에도 맞는 내용만** 둔다. 이 프로젝트에만 해당하는 모듈·요구사항은 `CLAUDE.md`에 둔다.
 
 - **SDD**: 기능 추가·수정은 `/sdd-feat`(`.claude/skills/sdd-feat/process.md`)으로 진행하고, 기능 문서는 `docs/NNN-<feature-name>/`에 둔다. spec 없이 구현하지 않고, spec·plan에 없는 상황은 추측하지 말고 묻는다.
 - **새 프로젝트**: `src/`가 없으면 `/sdd-init-fastapi`로 먼저 초기화한다.

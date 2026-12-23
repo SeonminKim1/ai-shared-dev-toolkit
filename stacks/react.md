@@ -1,6 +1,6 @@
 # React 스택 규칙
 
-언어와 무관한 SDD 방법론(`.claude/skills/sdd-feat/process.md`)에 React + TypeScript(Vite) 프론트엔드 규칙을 더한 스택 파일이다. 소비 프로젝트의 `CLAUDE.md`가 `@.claude/stacks/react.md`로 import한다. **같은 스택의 어느 프로젝트에도 맞는 내용만** 둔다. 이 프로젝트에만 해당하는 화면·요구사항·스타일링 방식은 `CLAUDE.md`에 둔다.
+언어와 무관한 SDD 방법론(`.claude/skills/sdd-feat/process.md`)에 React + TypeScript(Vite) 프론트엔드 규칙을 더한 스택 파일이다. 적용 프로젝트의 `CLAUDE.md`가 `@.claude/stacks/react.md`로 import한다. **같은 스택의 어느 프로젝트에도 맞는 내용만** 둔다. 이 프로젝트에만 해당하는 화면·요구사항·스타일링 방식은 `CLAUDE.md`에 둔다.
 
 > Vite + React + TypeScript, npm, oxlint·Prettier, Vitest·React Testing Library 기준이다.
 

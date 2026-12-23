@@ -4,7 +4,7 @@
 
 ## 개요
 
-SDD(Spec-Driven Development)는 "무엇을, 어떻게 만들지"를 문서(spec)로 먼저 정하고 코드를 작성하는 개발 방식
+SDD(Spec-Driven Development)는 "무엇을, 어떻게 만들지"를 명세(spec)로 먼저 정하고 코드를 작성하는 개발 방식
 
 `/sdd-feat` 스킬을 쓰면 기능 하나를 아래 5단계로 진행하고, 기능별 문서는 `docs/NNN-<feature-name>/`에 쌓인다. 명령 하나로 단계를 이어 가며, 각 단계 문서를 보여주고 확인받은 뒤 다음으로 넘어간다.
 
@@ -17,7 +17,7 @@ SDD(Spec-Driven Development)는 "무엇을, 어떻게 만들지"를 문서(spec)
 | 5. IMPLEMENT | 제대로 동작하나? | 코드 + `implement.md` |
 
 ```sh
-/sdd-feat 유저가 주문을 생성한다.          # 새 기능 → docs/001-api-order-create/
+/sdd-feat 사용자가 주문을 생성한다.        # 새 기능 → docs/001-api-order-create/
 /sdd-feat api-order-create 쿠폰 필드 추가   # 기존 기능 수정
 ```
 
@@ -37,7 +37,7 @@ SDD(Spec-Driven Development)는 "무엇을, 어떻게 만들지"를 문서(spec)
 | `skills/sdd-feat/tracker-github.md` | 공통 | GitHub Project 이슈·상태 연동(`CLAUDE.md`에 owner·번호가 있을 때만)과 PR 생성(항상) |
 | `vendor/` | 공통 | 외부 스킬 원본. 읽는 때는 `process.md` "외부 스킬"과 스택 파일에 정한다 |
 | `skills/sdd-idea/`, `skills/sdd-design/` | 공통 | 기능을 시작하기 전의 기획(로드맵)과 디자인 기준 |
-| `skills/sdd-docs/` | 공통 | 단계가 끝난 뒤 문서 정리 |
+| `skills/sdd-docs/` | 공통 | 마일스톤이 끝난 뒤 문서 정리 |
 | `skills/sdd-init-fastapi/` | 스택 | 부트스트랩 절차와 기본 코드(`files/`) |
 | `skills/sdd-init-react/` | 스택 | React(Vite) 부트스트랩 절차와 기본 코드(`files/`) |
 | `stacks/fastapi.md` | 스택 | 레이어·DI·에러·테스트 규칙과 "스택 연결 값" |

@@ -4,17 +4,9 @@
 
 <br>
 
-## 단계별 산출물
+## 기능 이름
 
-문서는 `docs/NNN-<feature-name>/`에 쌓인다.
-
-| 단계 | 답하는 질문 | 산출물 |
-|---|---|---|
-| 1. PRD | 왜, 무엇을 만드나? | `prd.md` |
-| 2. SPEC | 어떻게 동작하나? | `spec.md` |
-| 3. PLAN | 코드 어디를 바꾸나? | `plan.md` |
-| 4. TASK | 어떤 순서로 하나? | `task.md` |
-| 5. IMPLEMENT | 제대로 동작하나? | 코드, `implement.md` |
+문서는 `docs/NNN-<feature-name>/`에 쌓인다. 단계별 산출물은 [루트 README](../../README.md#기능-개발-단계)에 있다.
 
 기능 이름에는 종류를 나타내는 접두사를 붙인다.
 

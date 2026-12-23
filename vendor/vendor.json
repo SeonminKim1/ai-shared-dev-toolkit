@@ -1,0 +1,8 @@
+{
+  "skills": [
+    { "name": "frontend-design", "repo": "anthropics/skills", "path": "skills/frontend-design", "ref": "main", "license": "Apache-2.0", "commit": "719bc4d770751e89b8937629f83a2f87bcdef070" },
+    { "name": "web-design-guidelines", "repo": "vercel-labs/agent-skills", "path": "skills/web-design-guidelines", "ref": "main", "license": "MIT", "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97" },
+    { "name": "tdd", "repo": "mattpocock/skills", "path": "skills/engineering/tdd", "ref": "main", "license": "MIT", "commit": "9ea1c1c10c8cb59cb34d2f9f3c9f20199c144280" },
+    { "name": "grilling", "repo": "mattpocock/skills", "path": "skills/productivity/grilling", "ref": "main", "license": "MIT", "commit": "9ea1c1c10c8cb59cb34d2f9f3c9f20199c144280" }
+  ]
+}

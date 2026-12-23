@@ -87,6 +87,27 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 
 <br>
 
+## 📦 외부 스킬 (vendor)
+
+검증된 외부 스킬의 원본. 명령으로 부르지 않고, SDD 스킬이 필요한 단계에서만 읽는다.
+
+| 스킬 | 출처 | 쓰는 때 |
+|---|---|---|
+| `tdd` | [mattpocock/skills](https://github.com/mattpocock/skills) | `/sdd-feat` 구현에서 테스트를 쓸 때 |
+| `web-design-guidelines` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | React 화면을 완료하기 전 점검 |
+| `frontend-design` | [anthropics/skills](https://github.com/anthropics/skills) | 아직 연결 전 (`/sdd-design` 예정) |
+| `grilling` | [mattpocock/skills](https://github.com/mattpocock/skills) | 아직 연결 전 (`/sdd-idea` 예정) |
+
+업데이트는 이 저장소에서 한다. `main`에 머지하면 각 프로젝트로 퍼지므로 내용을 확인하고 PR로 올린다.
+
+```sh
+scripts/sync-vendor.sh                 # 바뀐 내용과 크기 보기
+scripts/sync-vendor.sh --apply tdd     # 확인한 스킬만 반영
+scripts/sync-vendor.sh --verify        # 원본 그대로인지 확인
+```
+
+<br>
+
 ## 📚 gstack
 
 [gstack](https://github.com/garrytan/gstack) 설치·흐름·연관 프로젝트 정리.
@@ -121,6 +142,7 @@ git commit -am "<설명>" && git push -u origin HEAD && gh pr create
 ```
 skills/<이름>/   스킬 (SKILL.md + 전용 hooks/, scripts/). 여러 스킬이 같이 쓰는 파일은 SKILL.md 없는 폴더에 (예: skills/sdd-speckit/)
 stacks/          스택별 코드 규칙 (각 프로젝트 CLAUDE.md가 import)
+vendor/          외부 스킬 원본 (수정 금지, scripts/sync-vendor.sh로 갱신)
 hooks/           공용 훅 (~/.claude/settings.json에 등록)
 settings.json    권한만 (uv·gradlew·gh 허용, 위험 명령 차단). 개인용
 ```

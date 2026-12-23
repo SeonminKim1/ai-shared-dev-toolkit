@@ -17,7 +17,7 @@ description: 빈 프로젝트에 FastAPI + Python(uv) 백엔드 뼈대와 SDD용
 3. **uv 프로젝트 생성**
    - `uv init --bare --python 3.11` (이미 `pyproject.toml`이 있으면 생략)
    - `uv add fastapi uvicorn` / `uv add --dev ruff pytest pytest-asyncio httpx2` (최신 Starlette의 TestClient는 `httpx2`를 쓴다)
-   - DB 드라이버: MongoDB → `uv add pymongo`, PostgreSQL → `uv add "sqlalchemy[asyncio]" asyncpg`. 둘 다면 모두
+   - DB 드라이버: MongoDB → `uv add pymongo`, PostgreSQL → `uv add "sqlalchemy[asyncio]" asyncpg alembic`. 둘 다면 모두
    - DB가 있으면 `uv add --dev testcontainers` (repository 테스트용, 실행할 때 Docker 필요)
    - `pyproject.toml`에 추가:
      ```toml
@@ -30,14 +30,27 @@ description: 빈 프로젝트에 FastAPI + Python(uv) 백엔드 뼈대와 SDD용
      asyncio_mode = "auto"
      asyncio_default_fixture_loop_scope = "function"
      ```
+     PostgreSQL이면 `[tool.ruff.lint.per-file-ignores]`에 `"migrations/versions/*" = ["F401"]`도 더한다(자동 생성 파일의 안 쓰는 import)
 4. **디렉터리 생성**: `.claude/stacks/fastapi.md` "레이어드 아키텍처" 표의 디렉터리를 만들고 각각 `__init__.py`를 둔다(`src/`, `src/core/db/`, `src/core/exception/` 포함). `tests/`도 만든다(`__init__.py` 없음).
 5. **기본 코드**: 이 스킬의 `files/`를 복사한다.
    - `files/my_exception.py` → `src/core/exception/my_exception.py`
    - `files/main.py` → `src/main.py`
    - `files/test_main.py` → `tests/test_main.py` (스모크 테스트)
    - DB가 있으면 고른 DB의 `files/db_postgres.py`·`files/db_mongo.py` → `tests/`, `tests/conftest.py`에 `pytest_plugins = ["tests.db_postgres", "tests.db_mongo"]`(고른 것만)
-   - `src/core/db/<db>.py`: 선택한 DB의 연결 모듈(둘 다면 하나씩). 접속 정보는 환경 변수에서 읽고 기본값은 localhost. DB가 없으면 생략.
+   - `src/core/db/<db>.py`: 선택한 DB의 연결 모듈(둘 다면 하나씩). 접속 정보는 환경 변수에서 읽고 기본값은 localhost. PostgreSQL은 `files/postgres.py`를 쓴다. DB가 없으면 생략.
+   - PostgreSQL이면 `uv run alembic init -t async migrations` → `migrations/env.py`를 `files/migrations_env.py`로 바꾸고, `files/test_migrations.py` → `tests/test_migrations.py`
+     `alembic.ini`의 `[post_write_hooks]`에는 아래를 넣어 새 마이그레이션 파일을 바로 정리한다.
+     ```ini
+     hooks = ruff_check, ruff_format
+     ruff_check.type = exec
+     ruff_check.executable = ruff
+     ruff_check.options = check --fix REVISION_SCRIPT_FILENAME
+     ruff_format.type = exec
+     ruff_format.executable = ruff
+     ruff_format.options = format REVISION_SCRIPT_FILENAME
+     ```
    - 외부 시스템이 있으면 `src/services/<name>_service.py`에 빈 래퍼 클래스 하나.
+   - 저장소에 React 화면이 이미 있는데 `/api` 프록시가 없으면 `sdd-init-react` 4번의 프록시 설정을 더한다.
 6. **`.gitignore`**: `__pycache__/`, `*.py[oc]`, `.venv`, `.env`, `.ruff_cache/`, `.pytest_cache/`
 7. **`CLAUDE.md`** (2번 답변으로 채운다. `/sdd-idea`가 만든 것이 있으면 덮어쓰지 않고 없는 절만 더한다)
    ```markdown
@@ -71,6 +84,7 @@ description: 빈 프로젝트에 FastAPI + Python(uv) 백엔드 뼈대와 SDD용
    ## 실행
    git submodule update --init   # .claude (ai-shared-dev-toolkit)
    uv sync
+   uv run alembic upgrade head   # PostgreSQL일 때만
    uv run uvicorn src.main:app --reload
    → http://localhost:8000/docs
 
@@ -88,4 +102,5 @@ description: 빈 프로젝트에 FastAPI + Python(uv) 백엔드 뼈대와 SDD용
    - 개발 프로세스(SDD): .claude/skills/sdd-feat/process.md — 기능은 `/sdd-feat <기능 설명>`으로 진행
    ```
 9. **확인**: `uv run ruff check .`, `uv run ruff format .`, `uv run pytest`가 모두 통과해야 한다.
-10. **보고**: 만든 파일 목록과 다음 할 일("`/sdd-feat <기능 설명>`으로 첫 기능 시작")을 알려준다.
+10. **커밋**: 확인받고 `main`에 `chore: <대상 폴더나 프로젝트> 뼈대`로 커밋한다. 첫 기능의 변경에 뼈대가 섞이지 않게 한다. 기획 문서가 아직 커밋되지 않았으면 먼저 따로 커밋한다.
+11. **보고**: 만든 파일 목록과 다음 할 일("`/sdd-feat <기능 설명>`으로 첫 기능 시작")을 알려준다.

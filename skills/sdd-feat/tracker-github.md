@@ -1,6 +1,6 @@
 # 이슈 트래커 연동: GitHub Project (`gh` CLI)
 
-`process.md`의 "이슈 트래커 연동"을 GitHub Project로 할 때의 명령이다. `CLAUDE.md`의 "GitHub Project" 항목(owner, Project 번호)이 채워져 있을 때만 쓴다. 다른 트래커를 쓰게 되면 같은 시점(이슈 생성·상태 변경·PR)을 담은 파일을 이 폴더에 따로 둔다.
+`process.md`의 "이슈 트래커 연동"을 GitHub Project로 할 때의 명령이다. `CLAUDE.md`의 "GitHub Project" 항목(owner, Project 번호)이 채워져 있을 때만 쓴다. "PR 생성"만 예외로 트래커가 없어도 쓴다. 다른 트래커를 쓰게 되면 같은 시점(이슈 생성·상태 변경·PR)을 담은 파일을 이 폴더에 따로 둔다.
 
 ## 준비 (최초 1회, 사용자가 실행)
 - `gh` 설치 후 `gh auth login`, `gh auth refresh -s project` (Projects는 `project` 스코프가 필요)
@@ -39,6 +39,7 @@ gh pr create --base main --head feature/<feature-name> \
   --title "<feature-name>: <한 줄 요약>" --body-file <본문 파일> \
   --assignee @me --project "<Project 제목>"
 ```
+- 이슈 트래커가 없으면 `--project`를 빼고, 작업 목록의 `#<이슈>`도 뺀다.
 - 본문은 아래 템플릿을 따른다. `<lint 명령>`·`<테스트 명령>`은 스택 파일(`.claude/stacks/<stack>.md`)의 "스택 연결 값"에 있는 확인 명령으로 채운다. 한 줄에 내용을 몰아 쓰지 않는다: 작업은 한 줄에 하나씩, 긴 설명은 쉼표로 잇지 말고 하위 항목으로 나눈다.
 
 ````markdown

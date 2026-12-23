@@ -32,6 +32,7 @@ SDD 방법론(`process.md`)의 단계에서 스택마다 달라지는 값이다.
 - 검증 함수 이름: 틀리면 예외를 던지면 `validate<대상>`, 참/거짓만 돌려주면 `is<대상>`.
 - 모든 export 함수·컴포넌트와 복잡한 로직에는 짧은 주석(JSDoc 한 줄)을 단다.
 - 환경 변수는 `import.meta.env.VITE_*`만 쓰고, `src/data/`나 `src/config.ts` 한 곳에서 읽는다. 브라우저에 노출되므로 비밀 값은 넣지 않는다.
+- 백엔드 API 주소는 `VITE_API_BASE_URL`(기본값 `/api`)로만 정한다. 개발할 때는 Vite 프록시가 `/api`를 떼고 백엔드로 넘긴다. 배포에서 화면과 API의 도메인이 다르면 이 값에 API 주소를 넣고 백엔드에 CORS를 연다.
 - `scripts/`가 import하는 `src/` 파일(타입·순수 로직)과 `scripts/` 안의 파일은 상대 import에 `.ts` 확장자를 붙인다(예: `import type { QuizItem } from '../types/quiz.ts'`). 스크립트용 `tsconfig.node.json`은 nodenext 방식이라 확장자가 없으면 `typecheck`·`build`가 실패하고, 앱용 설정(bundler)도 `.ts` 확장자를 허용해서 양쪽 다 통과한다.
 
 ## 레이어드 아키텍처
@@ -50,7 +51,7 @@ SDD 방법론(`process.md`)의 단계에서 스택마다 달라지는 값이다.
 | `scripts/` | 빌드 타임 스크립트(데이터 생성·검사 등). 앱과 함께 쓰는 타입·순수 로직은 `src/types/`·`src/lib/`에서 import한다. 생성 결과는 손으로 고치지 않는다 | `src/`의 React 코드 import |
 
 - 상태는 `useState`·`useReducer`를 기본으로 한다. 여러 화면이 공유하는 상태가 생기면 Context나 상태 라이브러리 도입을 PLAN에서 결정한다.
-- 색·간격·글꼴·모서리 값은 `src/index.css`의 CSS 변수로만 정하고 CSS Module은 변수를 쓴다(다른 스타일링 방식이면 그 방식의 토큰). 버튼·입력칸·배지처럼 두 화면 이상이 쓰는 것은 `components/`의 공통 컴포넌트로 둔다. 값의 기준은 `docs/ui-design.md`다.
+- 색·간격·글꼴·모서리 값은 `src/index.css`의 CSS 변수로만 정하고 CSS Module은 변수를 쓴다(다른 스타일링 방식이면 그 방식의 토큰). 버튼·입력칸·배지처럼 두 화면 이상이 쓰는 것은 `components/`의 공통 컴포넌트로 둔다. 값의 기준은 `docs/ui-design.md`이고, 코드로 옮긴 뒤에는 `src/index.css`다(문서에는 의도와 규칙을 남긴다).
 - 외부 SDK(광고, 분석 등)는 `data/<name>Client.ts` 하나로 감싸고, 다른 곳은 그 모듈을 통해서만 쓴다.
 
 **파일 이름**

@@ -100,7 +100,7 @@ PRD → SPEC → PLAN → TASK → IMPLEMENT 순서로 진행한다.
 
 ```
 ai-shared-dev-toolkit/
-├── skills/                   개발 흐름 순서
+├── skills/                   스킬 (명령)
 │   ├── sdd-idea/             1. 기획
 │   ├── sdd-design/           2. 디자인
 │   ├── sdd-init-fastapi/     3. 프로젝트 세팅 (백엔드)
@@ -109,9 +109,9 @@ ai-shared-dev-toolkit/
 │   ├── sdd-docs/             5. 문서 정리
 │   └── arch-diagram/         아키텍처 다이어그램
 ├── stacks/                   스택별 코드 규칙
-│   ├── fastapi.md
-│   ├── react.md
-│   └── spring-boot.md        초안
+│   ├── fastapi.md            백엔드
+│   ├── react.md              프론트엔드
+│   └── spring-boot.md        백엔드 (초안)
 ├── vendor/                   외부 스킬 원본 (수정 금지)
 ├── hooks/                    자동 업데이트
 ├── scripts/                  외부 스킬 업데이트
@@ -125,7 +125,7 @@ my-project/
 ├── .claude/                  이 저장소 (서브모듈)
 ├── CLAUDE.md                 프로젝트 공통 규칙
 ├── README.md                 소개, 실행 방법, API·화면 표
-├── docs/
+├── docs/                     프로젝트 문서
 │   ├── roadmap.md            목표, 범위, 마일스톤, 진행 상황
 │   ├── ui-design.md          디자인 기준
 │   └── 001-<feature>/        기능별 명세와 기록

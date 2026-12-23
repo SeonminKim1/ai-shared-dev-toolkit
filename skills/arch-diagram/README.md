@@ -17,7 +17,7 @@
 ```
 
 ## 필요한 것
-Git, Node 18+, uv, Python 3, Chrome 또는 Chromium. macOS와 Linux(Debian 컨테이너)에서 확인했다. 컨테이너처럼 root로 돌릴 때는 `--no-sandbox`를 붙여 Chrome을 부르는 스크립트를 만들어 `CHROME=<그 경로>`로 지정한다.
+Git, Node 18+, uv, Python 3, Chrome 또는 Chromium. macOS와 Linux(Debian 컨테이너)에서 확인했다. Linux에는 한글 글꼴이 있어야 한다(없으면 한글이 □로 나온다. Debian은 `fonts-noto-cjk`). 컨테이너처럼 root로 돌릴 때는 `--no-sandbox`를 붙여 Chrome을 부르는 스크립트를 만들어 `CHROME=<그 경로>`로 지정한다.
 
 처음 한 번 Archify와 로고를 `~/.cache/arch-diagram`에 받는다(약 50MB). 지우면 다음 실행 때 다시 받는다.
 

@@ -22,7 +22,11 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 
 ## 🧭 개발 프로세스
 
+### 전체 흐름
+
 <img src="docs/sdd-flow.svg" alt="SDD 개발 프로세스: 기획, 디자인, 기능 개발, 문서 정리를 마일스톤마다 반복하고, 기능 개발은 PRD부터 PR까지를 기능마다 반복한다. 단계별 핵심 문서와 외부 스킬을 함께 표시한다. 프로젝트 세팅은 첫 기능 개발 전에 1회" width="100%">
+
+### 단계별 명령과 결과물
 
 | 단계 | 하는 일 | 결과물 | 외부 스킬 |
 |---|---|---|---|

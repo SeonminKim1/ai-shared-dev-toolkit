@@ -2,7 +2,9 @@ from collections.abc import AsyncIterator, Iterator
 from uuid import uuid4
 
 import pytest
-from sqlalchemy import text
+from alembic import command
+from alembic.config import Config
+from sqlalchemy import Connection, text
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 from testcontainers.community.postgres import PostgresContainer
 
@@ -14,7 +16,14 @@ def postgres_url() -> Iterator[str]:
         yield container.get_connection_url()
 
 
-# 테스트마다 빈 데이터베이스를 새로 만든다. commit·동시 요청도 그대로 시험할 수 있다.
+# 앱과 같은 마이그레이션으로 테이블을 만든다.
+def upgrade_to_head(connection: Connection) -> None:
+    config = Config("alembic.ini")
+    config.attributes["connection"] = connection
+    command.upgrade(config, "head")
+
+
+# 테스트마다 테이블만 있는 빈 데이터베이스를 새로 만든다. commit·동시 요청도 그대로 시험할 수 있다.
 @pytest.fixture
 async def postgres_engine(postgres_url: str) -> AsyncIterator[AsyncEngine]:
     name = f"test_{uuid4().hex}"
@@ -22,6 +31,8 @@ async def postgres_engine(postgres_url: str) -> AsyncIterator[AsyncEngine]:
     async with admin.connect() as connection:
         await connection.execute(text(f"CREATE DATABASE {name}"))
     engine = create_async_engine(admin.url.set(database=name))
+    async with engine.begin() as connection:
+        await connection.run_sync(upgrade_to_head)
     yield engine
     await engine.dispose()
     async with admin.connect() as connection:

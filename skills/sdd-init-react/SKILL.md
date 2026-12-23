@@ -22,6 +22,19 @@ description: 빈 프로젝트에 React + TypeScript(Vite) 프론트엔드 뼈대
    - `.oxlintrc.json`: `"ignorePatterns": [".claude", "dist"]`를 더한다. lint 도구는 템플릿 기본값(지금은 oxlint)을 따른다. 템플릿이 ESLint를 주면 `eslint.config.js`의 `globalIgnores`에 `'.claude'`를 더하고 `eslint-config-prettier`를 붙인다.
    - `tsconfig.node.json`의 `include`에 `"scripts"`를 더한다(빌드 타임 스크립트도 `typecheck` 대상).
    - `.prettierrc.json`: `{ "singleQuote": true }` / `.prettierignore`: `dist`, `.claude`, `package-lock.json`
+   - 저장소에 백엔드 API가 있으면 `vite.config.ts`에 아래를 더해 개발 서버가 `/api`를 백엔드로 넘기게 한다(CORS 없이 연동). 대상 주소는 백엔드 실행 주소에 맞춘다.
+     ```ts
+     server: {
+       proxy: {
+         '/api': {
+           target: 'http://localhost:8000',
+           changeOrigin: true,
+           rewrite: (path) => path.replace(/^\/api/, ''),
+         },
+       },
+     },
+     ```
+     README 환경 변수 표에는 `VITE_API_BASE_URL`(기본값 `/api`)을 적는다.
 5. **디렉터리와 기본 코드**: `.claude/stacks/react.md` "레이어드 아키텍처" 표의 디렉터리(`src/pages/`, `src/components/`, `src/hooks/`, `src/lib/`, `src/data/`, `src/types/`, `src/errors/`, `scripts/`)를 만든다. 빈 디렉터리에는 `.gitkeep`을 둔다. 이 스킬의 `files/`를 복사한다.
    - `files/AppError.ts` → `src/errors/AppError.ts`
    - `files/ErrorBoundary.tsx` → `src/components/ErrorBoundary.tsx`
@@ -62,4 +75,5 @@ description: 빈 프로젝트에 React + TypeScript(Vite) 프론트엔드 뼈대
    - 배포: <배포 대상> (빌드 명령 `npm run build`, 출력 폴더 `dist`)
    ```
 9. **확인**: `npm run lint`, `npm run format`, `npm run typecheck`, `npm test`, `npm run build`가 모두 통과해야 한다.
-10. **보고**: 만든 파일 목록과 다음 할 일("`/sdd-feat <기능 설명>`으로 첫 기능 시작", `docs/ui-design.md`가 없으면 먼저 `/sdd-design`)을 알려준다.
+10. **커밋**: `sdd-init-fastapi` 10번과 같다.
+11. **보고**: 만든 파일 목록과 다음 할 일("`/sdd-feat <기능 설명>`으로 첫 기능 시작", `docs/ui-design.md`가 없으면 먼저 `/sdd-design`)을 알려준다.

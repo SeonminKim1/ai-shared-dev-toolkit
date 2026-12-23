@@ -64,8 +64,8 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 |---|---|---|---|---|
 | 1. 기획 `/sdd-idea` | 질문할 때 | `grilling` | 묶어서 묻기, 추천 답 주기 | [sdd-idea](skills/sdd-idea/SKILL.md) |
 | 3. 디자인 `/sdd-design` | 시안을 만들기 전 | `frontend-design` | 전체 | [sdd-design](skills/sdd-design/SKILL.md) |
-| 4. 기능 `/sdd-feat` | DB 설계 (FastAPI + PostgreSQL) | `supabase-postgres-best-practices` | 필요한 규칙 파일만 | [fastapi.md](stacks/fastapi.md) |
-| 4. 기능 `/sdd-feat` | DB 설계 (FastAPI + MongoDB) | `mongodb-schema-design` | 필요한 규칙 파일, 포함·참조 판단 기준 | [fastapi.md](stacks/fastapi.md) |
+| 4. 기능 `/sdd-feat` | 모델·DB 설계 (FastAPI + PostgreSQL) | `supabase-postgres-best-practices` | 필요한 규칙 파일만 | [fastapi.md](stacks/fastapi.md) |
+| 4. 기능 `/sdd-feat` | 모델·DB 설계 (FastAPI + MongoDB) | `mongodb-schema-design` | 필요한 규칙 파일, 포함·참조 판단 기준 | [fastapi.md](stacks/fastapi.md) |
 | 4. 기능 `/sdd-feat` | 테스트를 쓰기 전 | `tdd` | 좋은 테스트의 기준, 피할 방식 | [process.md](skills/sdd-feat/process.md) |
 | 4. 기능 `/sdd-feat` | 화면 완료 점검 (React) | `web-design-guidelines` | 점검 목록 | [react.md](stacks/react.md) |
 

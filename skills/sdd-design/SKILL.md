@@ -33,6 +33,7 @@ AskUserQuestion으로 한 번, 최대 3개만 묻는다. 이미 아는 것은 �
 ## 4. 정하기
 고른 시안을 의견대로 고친다. 확정되면 `templates/ui-design.md`로 `docs/ui-design.md`를 쓰고, 최종 시안만 `docs/ui-design.html`로 남긴 뒤 `docs/ui-design-drafts/`를 지운다. 문서의 값과 시안의 값은 같아야 한다.
 
-## 5. 보고
+## 5. 커밋과 보고
+- 확인받고 `main`에 `docs: 화면 디자인 기준`으로 커밋한다.
 - 다음 명령 `/sdd-feat ui-design-system`(디자인 값과 공통 컴포넌트를 코드로)을 알린다. 로드맵에 없으면 첫 `ui-` 기능으로 넣자고 제안한다.
 - 이미 만든 화면이 새 기준과 다르면 목록만 알린다.

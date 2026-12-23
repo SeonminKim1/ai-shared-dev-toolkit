@@ -14,6 +14,21 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 
 문서로 먼저 정하고 코드를 쓴다.
 
+```mermaid
+flowchart LR
+    subgraph once["처음 한 번"]
+        direction LR
+        idea["<b>1. 기획</b><br>/sdd-idea"] --> init["<b>2. 뼈대</b><br>/sdd-init-*"] --> design["<b>3. 디자인</b><br>/sdd-design"]
+    end
+    subgraph loop["반복"]
+        direction LR
+        feat["<b>4. 기능</b><br>/sdd-feat"] -->|로드맵 한 단계 끝| docs["<b>5. 문서 정리</b><br>/sdd-docs"]
+        feat -->|다음 기능| feat
+        docs -->|다음 단계| feat
+    end
+    once --> loop
+```
+
 | 순서 | 명령 | 하는 일 | 언제 |
 |---|---|---|---|
 | 1. 기획 | `/sdd-idea <메모>` | 메모를 로드맵과 요구사항으로 정리 | 처음 한 번 |

@@ -10,7 +10,7 @@ description: 빈 프로젝트에 React + TypeScript(Vite) 프론트엔드 뼈대
 1. **확인**: 저장소 루트의 `.claude/stacks/react.md`와 `.claude/skills/sdd-feat/`이 있는지 본다. 없으면 `git submodule update --init`을 안내하고 멈춘다. `node -v`(20.19+ 또는 22.12+)와 `npm -v`를 확인하고, 없으면 설치를 안내하고 멈춘다. 대상 폴더에 `package.json`이나 `src/`가 이미 있으면 덮어쓰지 말고 무엇을 할지 묻는다.
 2. **질문 한 번에 하기**(AskUserQuestion, 루트 `CLAUDE.md`·문서에 이미 정해진 값은 묻지 않고 쓴다): 서비스 이름과 한 줄 설명 / 화면이 여러 개라 라우팅이 필요한지(필요 → `react-router`) / 배포 대상(Netlify, Cloudflare Pages, Vercel, 미정) / 이슈 트래커: GitHub Project owner·Project 번호(없음 가능. 있으면 `gh project view <번호> --owner <owner>`로 제목 확인).
 3. **Vite 프로젝트 생성**: 현재 디렉터리에 다른 파일(`.claude/`, 기획 문서 등)이 있어도 되도록 임시 폴더에 만들어 옮긴다.
-   - `npm create vite@latest .sdd-init-tmp -- --template react-ts --no-interactive` → `.sdd-init-tmp/`의 파일(숨김 파일 포함)을 루트로 옮기고 임시 폴더를 지운다. 같은 이름의 파일이 루트에 있으면 덮어쓰지 말고 합친다(`.gitignore`는 줄 합치기, `README.md`는 8번에서 다시 쓴다).
+   - `npm create vite@latest .sdd-init-tmp -- --template react-ts --no-interactive` → `.sdd-init-tmp/`의 파일(숨김 파일 포함)을 루트로 옮기고 임시 폴더를 지운다. 같은 이름의 파일이 루트에 있으면 덮어쓰지 말고 합친다(`.gitignore`는 줄 합치기, 템플릿의 `README.md`는 버리고 8번에서 쓴다).
    - 데모 파일 삭제: `src/App.css`, `src/assets/`, `public/`의 템플릿 아이콘(`favicon.svg`, `icons.svg` 등). `index.html`은 `lang="ko"`, `<title>`을 서비스 이름으로 바꾸고 favicon `<link>` 줄을 지운다.
    - `npm pkg set name=<서비스 이름(kebab-case)>` (임시 폴더 이름 `sdd-init-tmp`가 남지 않게)
    - `npm install` (npm 11+의 install-scripts 경고(`esbuild`, `fsevents`)는 승인하지 않아도 동작한다)
@@ -26,15 +26,14 @@ description: 빈 프로젝트에 React + TypeScript(Vite) 프론트엔드 뼈대
    - `files/AppError.ts` → `src/errors/AppError.ts`
    - `files/ErrorBoundary.tsx` → `src/components/ErrorBoundary.tsx`
    - `files/HomePage.tsx` → `src/pages/HomePage.tsx` (`<서비스 이름>`을 바꾼다)
-   - `files/App.tsx` → `src/App.tsx`, `files/main.tsx` → `src/main.tsx`, `files/index.css` → `src/index.css`
+   - `files/App.tsx` → `src/App.tsx`, `files/main.tsx` → `src/main.tsx`, `files/index.css` → `src/index.css` (`docs/ui-design.md`가 있어도 값은 `ui-design-system` 기능에서 옮긴다)
    - `files/App.test.tsx` → `src/App.test.tsx` (스모크 테스트), `files/setup.ts` → `src/test/setup.ts`
    - 라우팅이 필요하면 `App.tsx`에 `BrowserRouter`·`Routes`로 `HomePage`를 `/`에 등록하고, Netlify·Cloudflare Pages면 `public/_redirects`에 `/* /index.html 200`을 둔다.
 6. **`.gitignore`**: 템플릿 내용에 `.env*`, `!.env.example`, `.DS_Store`, `.sdd-init-tmp/`를 더한다.
 7. **`CLAUDE.md`**: `.claude/skills/sdd-init-fastapi/SKILL.md` 7번 틀을 쓰되, 첫 문단의 "FastAPI"를 "React"로, import를 `@.claude/stacks/react.md`로, 프로젝트 개요의 스택을 `React + TypeScript(Vite) + <라우팅·외부 SDK>, <배포 대상> 배포`로 바꾼다. 스타일링 방식(기본: CSS Modules)도 개요에 적는다.
-8. **`README.md`**
+8. **`README.md`와 `docs/getting-started.md`**: README는 `.claude/skills/sdd-init-fastapi/SKILL.md` 8번 틀을 쓴다. `getting-started.md`는 아래 틀을 쓴다.
    ```markdown
-   # <서비스 이름>
-   <서비스 한 줄 설명>
+   # 실행 방법
 
    ## 요구 사항
    - Node.js 20.19+ (또는 22.12+), npm
@@ -62,4 +61,4 @@ description: 빈 프로젝트에 React + TypeScript(Vite) 프론트엔드 뼈대
    - 배포: <배포 대상> (빌드 명령 `npm run build`, 출력 폴더 `dist`)
    ```
 9. **확인**: `npm run lint`, `npm run format`, `npm run typecheck`, `npm test`, `npm run build`가 모두 통과해야 한다.
-10. **보고**: 만든 파일 목록과 다음 할 일("`/sdd-feat <기능 설명>`으로 첫 기능 시작")을 알려준다.
+10. **보고**: 만든 파일 목록과 다음 할 일("`/sdd-feat <기능 설명>`으로 첫 기능 시작", `docs/ui-design.md`가 없으면 먼저 `/sdd-design`)을 알려준다.

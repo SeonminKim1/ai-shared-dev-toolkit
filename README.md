@@ -8,25 +8,34 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 
 | 명령 | 하는 일 |
 |---|---|
-| [`/sdd-init-fastapi`](#-sdd) | 새 FastAPI 프로젝트 뼈대 생성 (첫 기능 전에 1회) |
-| [`/sdd-init-react`](#-sdd) | 새 React(Vite) 프로젝트 뼈대 생성 (첫 기능 전에 1회) |
-| [`/sdd-feat <기능 설명>`](#-sdd) | SDD 5단계로 기능 추가·수정 (명령 하나로 진행) |
+| [`/sdd-idea <메모>`](#-개발-흐름) | 아이디어 메모를 개요·로드맵·요구사항으로 정리 |
+| [`/sdd-init-fastapi`](#-개발-흐름) | 새 FastAPI 프로젝트 뼈대 생성 (첫 기능 전에 1회) |
+| [`/sdd-init-react`](#-개발-흐름) | 새 React(Vite) 프로젝트 뼈대 생성 (첫 기능 전에 1회) |
+| [`/sdd-design`](#-개발-흐름) | 화면 시안을 비교해 디자인 기준 결정 (첫 화면 전에 1회) |
+| [`/sdd-feat <기능 설명>`](#-개발-흐름) | SDD 5단계로 기능 추가·수정 (명령 하나로 진행) |
 | [`/sdd-arch-diagram <그릴 내용>`](#-sdd-arch-diagram) | 기술 로고가 들어간 아키텍처 그림을 README용 SVG로 생성 |
 
 <br>
 
-## 📚 SDD
+## 🧭 개발 흐름
 
-문서(spec)를 먼저 정하고 코드를 작성하는 SDD(Spec-Driven Development) 스킬. 기능마다 PRD → SPEC → PLAN → TASK → IMPLEMENT를 `/sdd-feat` 하나로 진행하고, 문서는 `docs/NNN-<feature>/`에 쌓인다.
+문서(spec)를 먼저 정하고 코드를 쓰는 SDD(Spec-Driven Development) 방식이다. 1~3은 프로젝트에 한 번, 4는 기능마다 반복한다.
+
+| 순서 | 명령 | 남는 문서 |
+|---|---|---|
+| 1. 기획 | `/sdd-idea <메모>` | `docs/overview.md`, `docs/roadmap.md`, `CLAUDE.md` 요구사항 |
+| 2. 뼈대 | `/sdd-init-fastapi backend`, `/sdd-init-react console` | `README.md`, `docs/getting-started.md`, `CLAUDE.md` |
+| 3. 디자인 | `/sdd-design` | `docs/ui-design.md` |
+| 4. 기능 | `/sdd-feat <시작 문장>` → `/code-review` → PR | `docs/NNN-<기능>/`, 로드맵 체크 |
+| 구조가 바뀌면 | `/sdd-arch-diagram <그릴 내용>` | `docs/architecture/` |
 
 ```sh
-# 새 프로젝트면 먼저 1회: 뼈대·CLAUDE.md·README 생성
-/sdd-init-fastapi           # React 프론트엔드면 /sdd-init-react
-/sdd-init-fastapi backend   # 모노레포: 하위 폴더에 (/sdd-init-react console)
-
+/sdd-feat                                       # 로드맵의 다음 기능
 /sdd-feat 유저가 주문을 생성한다.               # 새 기능 → docs/001-api-order-create/
 /sdd-feat api-order-create 쿠폰 필드 추가        # 기존 기능 수정
 ```
+
+문서마다 답하는 질문과 고치는 때는 [process.md](skills/sdd-feat/process.md)의 "프로젝트 문서"에 있다.
 
 지원 스택은 **FastAPI**(init 스킬 포함), **Spring Boot**(규칙 초안), **React**(프론트엔드, init 스킬 포함)이며, 스택 규칙은 `stacks/`에 있다.
 
@@ -56,8 +65,8 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 | `web-design-guidelines` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | React 화면을 완료하기 전 점검 |
 | `supabase-postgres-best-practices` | [supabase/agent-skills](https://github.com/supabase/agent-skills) | FastAPI + PostgreSQL의 스키마·쿼리를 정할 때 |
 | `mongodb-schema-design` | [mongodb/agent-skills](https://github.com/mongodb/agent-skills) | FastAPI + MongoDB의 문서 구조를 정할 때 |
-| `frontend-design` | [anthropics/skills](https://github.com/anthropics/skills) | 아직 연결 전 (`/sdd-design` 예정) |
-| `grilling` | [mattpocock/skills](https://github.com/mattpocock/skills) | 아직 연결 전 (`/sdd-idea` 예정) |
+| `frontend-design` | [anthropics/skills](https://github.com/anthropics/skills) | `/sdd-design`에서 시안을 만들 때 |
+| `grilling` | [mattpocock/skills](https://github.com/mattpocock/skills) | `/sdd-idea`에서 질문할 때 |
 
 업데이트는 이 저장소에서 한다. `main`에 머지하면 각 프로젝트로 퍼지므로 내용을 확인하고 PR로 올린다.
 

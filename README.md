@@ -14,6 +14,10 @@
 git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .claude
 ```
 
+- 명령과 권한 설정은 추가하면 바로 적용된다.
+- 자동 업데이트만 별도 등록이 필요하다. [hooks](hooks/README.md)를 참고한다.
+- 이미 적용된 프로젝트는 `git clone --recurse-submodules <저장소>`로 받는다.
+
 <br>
 
 ## 🧭 개발 흐름
@@ -31,6 +35,8 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 아키텍처 다이어그램은 `/sdd-docs`가 [`arch-diagram`](skills/arch-diagram/README.md)으로 생성하고 갱신한다. 다이어그램만 필요하면 `/arch-diagram <그릴 내용>`을 직접 실행한다.
 
 **변경이 필요하면** 같은 명령에 변경 내용을 적어 다시 실행한다. 초기화만 예외로, 코드를 직접 수정한다.
+
+**화면이 없는 백엔드 프로젝트**는 3단계(디자인)를 생략한다.
 
 <br>
 
@@ -81,11 +87,12 @@ PRD → SPEC → PLAN → TASK → IMPLEMENT 순서로 진행한다.
 **이 저장소**
 
 ```
-skills/     스킬 (명령)
-stacks/     스택별 코드 규칙 (FastAPI, React, Spring Boot 초안)
-vendor/     외부 스킬 원본
-hooks/      자동 업데이트
-scripts/    외부 스킬 업데이트
+skills/         스킬 (명령)
+stacks/         스택별 코드 규칙 (FastAPI, React, Spring Boot 초안)
+vendor/         외부 스킬 원본
+hooks/          자동 업데이트
+scripts/        외부 스킬 업데이트
+settings.json   권한 설정 (개인용)
 ```
 
 **적용한 프로젝트**
@@ -110,7 +117,7 @@ console/            React
 git submodule update --remote .claude
 ```
 
-업데이트 후 변경된 `.claude`를 커밋한다. 자동 업데이트는 [hooks](hooks/README.md)를 참고한다.
+업데이트 후 변경된 `.claude`를 커밋한다.
 
 <br>
 

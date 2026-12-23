@@ -18,20 +18,7 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 
 ## 🧭 개발 흐름
 
-```mermaid
-flowchart LR
-    subgraph once["프로젝트 시작 (1회)"]
-        direction LR
-        idea["<b>1. 기획</b><br>/sdd-idea"] --> init["<b>2. 초기화</b><br>/sdd-init-*"] --> design["<b>3. 디자인</b><br>/sdd-design"]
-    end
-    subgraph loop["개발 (반복)"]
-        direction LR
-        feat["<b>4. 기능</b><br>/sdd-feat"] -->|로드맵 단계 완료| docs["<b>5. 문서 정리</b><br>/sdd-docs"]
-        feat -->|다음 기능| feat
-        docs -->|다음 단계| feat
-    end
-    once --> loop
-```
+<img src="docs/sdd-flow.svg" alt="SDD 개발 흐름: 기획, 초기화, 디자인은 1회, 기능과 문서 정리는 반복" width="100%">
 
 | 단계 | 명령 | 역할 | 시점 |
 |---|---|---|---|

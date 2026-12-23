@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 170" width="840" height="170" role="img" aria-label="개발 흐름: 프로젝트 시작에 기획, 초기화, 디자인을 한 번 하고, 기능 개발을 반복하다가 로드맵 단계가 완료되면 문서를 정리하고 다음 단계로 간다">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; fill: #1f2328; }
+    .t { font-size: 13px; font-weight: 600; fill: #57606a; }
+    .n { font-size: 14px; font-weight: 600; text-anchor: middle; }
+    .c { font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: middle; fill: #0969da; }
+    .l { font-size: 12px; fill: #57606a; }
+    .m { text-anchor: middle; }
+    path { fill: none; stroke: #57606a; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill:#57606a;stroke:none"/></marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="839" height="169" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <rect x="12" y="12" width="400" height="146" rx="8" fill="#f6f8fa"/>
+  <rect x="440" y="12" width="388" height="146" rx="8" fill="#ddf4ff"/>
+  <text x="26" y="36" class="t">프로젝트 시작 (1회)</text>
+  <text x="454" y="36" class="t">개발 (반복)</text>
+  <rect x="26" y="66" width="112" height="56" rx="8" fill="#ffffff" stroke="#8c959f"/>
+  <text x="82" y="90" class="n">1. 기획</text>
+  <text x="82" y="109" class="c">/sdd-idea</text>
+  <rect x="156" y="66" width="112" height="56" rx="8" fill="#ffffff" stroke="#8c959f"/>
+  <text x="212" y="90" class="n">2. 초기화</text>
+  <text x="212" y="109" class="c">/sdd-init-*</text>
+  <rect x="286" y="66" width="112" height="56" rx="8" fill="#ffffff" stroke="#8c959f"/>
+  <text x="342" y="90" class="n">3. 디자인</text>
+  <text x="342" y="109" class="c">/sdd-design</text>
+  <rect x="454" y="66" width="112" height="56" rx="8" fill="#ffffff" stroke="#8c959f"/>
+  <text x="510" y="90" class="n">4. 기능</text>
+  <text x="510" y="109" class="c">/sdd-feat</text>
+  <rect x="702" y="66" width="112" height="56" rx="8" fill="#ffffff" stroke="#8c959f"/>
+  <text x="758" y="90" class="n">5. 문서 정리</text>
+  <text x="758" y="109" class="c">/sdd-docs</text>
+  <path d="M138 94 H154" marker-end="url(#a)"/>
+  <path d="M268 94 H284" marker-end="url(#a)"/>
+  <path d="M398 94 H452" marker-end="url(#a)"/>
+  <path d="M566 94 H700" marker-end="url(#a)"/>
+  <text x="633" y="86" class="l m">로드맵 단계 완료</text>
+  <path d="M758 122 V142 H510 V124" marker-end="url(#a)"/>
+  <text x="633" y="136" class="l m">다음 단계</text>
+  <path d="M530 66 V48 H554 V64" marker-end="url(#a)"/>
+  <text x="564" y="54" class="l">다음 기능</text>
+</svg>

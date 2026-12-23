@@ -35,9 +35,9 @@ flowchart LR
 | 2. 초기화 | `/sdd-init-fastapi`<br>`/sdd-init-react` | 프로젝트 구조, 기본 코드, `CLAUDE.md` 생성 | 프로젝트 시작 |
 | 3. 디자인 | `/sdd-design` | 시안 비교 후 디자인 기준 확정 | 첫 화면 개발 전 |
 | 4. 기능 | `/sdd-feat <설명>` | 명세 → 구현 → 리뷰 → PR | 기능마다 |
-| 5. 문서 정리 | `/sdd-docs` | 문서를 코드와 일치시키고 중복 제거 | 로드맵 단계 완료 시 |
+| 5. 문서 정리 | `/sdd-docs` | 문서와 아키텍처 다이어그램을 코드와 일치시킴 | 로드맵 단계 완료 시 |
 
-아키텍처 다이어그램은 필요할 때 [`/arch-diagram <그릴 내용>`](skills/arch-diagram/README.md)으로 생성한다.
+아키텍처 다이어그램은 `/sdd-docs`가 [`arch-diagram`](skills/arch-diagram/README.md)으로 생성하고 갱신한다. 다이어그램만 필요하면 `/arch-diagram <그릴 내용>`을 직접 실행한다.
 
 **변경이 필요하면** 같은 명령에 변경 내용을 적어 다시 실행한다. 초기화만 예외로, 코드를 직접 수정한다.
 

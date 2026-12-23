@@ -45,7 +45,7 @@
 | 읽는 때 | 파일 | 쓰는 부분 |
 |---|---|---|
 | IMPLEMENT에서 테스트를 쓰기 전 | `.claude/vendor/tdd/SKILL.md`, `tests.md` | "What a good test is"와 "Anti-patterns"만. 작업 순서는 `task.md`, 가짜로 바꿀 대상은 스택 파일을 따르고, 테스트 위치를 따로 묻지 않는다 |
-| 스택 파일이 정한 때 | 스택 파일에 적힌 파일 | 스택 파일에 적힌 대로 |
+| 스택 파일이 정한 때(DB 설계, 화면 점검 등) | 스택 파일에 적힌 파일 | 스택 파일에 적힌 대로 |
 
 ## 한눈에 보기
 기능 하나당 `docs/NNN-<feature-name>/` 폴더 하나에 아래 문서를 차례로 만듭니다. `<feature-name>`은 kebab-case에 접두사를 붙입니다: HTTP API `api-`, 화면·UI `ui-`, 백그라운드 컴포넌트 `component-`, 도메인 모델만 정의 `domain-`. `NNN`은 `docs/`에 있는 가장 큰 번호 + 1(3자리, 처음은 `001`)로 만든 순서를 나타냅니다. 브랜치·커밋 scope·명령 인자에는 번호 없는 `<feature-name>`을 씁니다.

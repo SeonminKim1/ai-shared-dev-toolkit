@@ -42,7 +42,7 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 /sdd-speckit-specify 004 쿠폰 필드 추가          # 기존 기능 수정
 
 # sdd-feat
-/sdd-feat 유저가 주문을 생성한다.               # docs/api-order-create/
+/sdd-feat 유저가 주문을 생성한다.               # docs/001-api-order-create/
 /sdd-feat api-order-create 쿠폰 필드 추가        # 기존 기능 수정
 ```
 
@@ -95,6 +95,8 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 |---|---|---|
 | `tdd` | [mattpocock/skills](https://github.com/mattpocock/skills) | `/sdd-feat` 구현에서 테스트를 쓸 때 |
 | `web-design-guidelines` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | React 화면을 완료하기 전 점검 |
+| `supabase-postgres-best-practices` | [supabase/agent-skills](https://github.com/supabase/agent-skills) | FastAPI + PostgreSQL의 스키마·쿼리를 정할 때 |
+| `mongodb-schema-design` | [mongodb/agent-skills](https://github.com/mongodb/agent-skills) | FastAPI + MongoDB의 문서 구조를 정할 때 |
 | `frontend-design` | [anthropics/skills](https://github.com/anthropics/skills) | 아직 연결 전 (`/sdd-design` 예정) |
 | `grilling` | [mattpocock/skills](https://github.com/mattpocock/skills) | 아직 연결 전 (`/sdd-idea` 예정) |
 

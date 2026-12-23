@@ -12,11 +12,11 @@ SDD 방법론(`process.md`)의 단계에서 스택마다 달라지는 값이다.
 |---|---|
 | **레이어** | Router → Service → Repository (아래 "레이어드 아키텍처"). PLAN "변경 파일"은 `src/schemas/`, `src/models/`, `src/repository/`, `src/services/`, `src/routers/`, `src/core/` / `src/main.py` 순서로 적는다 |
 | **에러 표현** | `ErrorEnum` 항목 / 상태 코드 (아래 "Error Handling") |
-| **TASK 기본 순서** | T1 models/schemas 정의 → T2 repository 쿼리, T3 `ErrorEnum` 항목 추가 → T4 service 로직 + service 테스트 → T5 router 연결(컴포넌트는 lifespan 등록), 정상/에러 케이스 확인, 문서 갱신 |
+| **TASK 기본 순서** | T1 models/schemas 정의 → T2 repository 쿼리 + 실제 DB 테스트, T3 `ErrorEnum` 항목 추가 → T4 service 로직 + service 테스트 → T5 router 연결(컴포넌트는 lifespan 등록), 정상/에러 케이스 확인, 문서 갱신 |
 | **컴포넌트 구동 위치** | FastAPI lifespan 백그라운드 태스크 |
 | **확인 명령** | `uv run ruff check .`, `uv run ruff format .`, `uv run pytest` |
 | **동작 확인 방법** | 서버의 `/docs`(Swagger UI)에서 직접 호출, `/redoc`에서 문서 확인 |
-| **데이터 변경** | 컬렉션·테이블 / 필드 / 인덱스·유니크 제약 / 기존 데이터 마이그레이션 |
+| **데이터 변경** | 컬렉션·테이블 / 필드 / 인덱스·유니크 제약 / 기존 데이터 마이그레이션. 바꾸기 전에 아래 "DB 설계"의 파일을 읽는다 |
 | **엣지 케이스** | 권한(남의 리소스, 식별자 없음·잘못됨), 같은 요청의 동시·중복 처리(멱등성), DB 실패·타임아웃. 코드에서는 유니크 인덱스·트랜잭션·락·재시도로 지킨다 |
 | **README 갱신 대상** | README의 API 표(Method, Path, 설명) |
 | **추가 완료 항목** | `/redoc`에서 요청·응답 example이 실제 값으로 보이는지 확인 (아래 "API 문서 (OpenAPI)") |
@@ -33,7 +33,9 @@ SDD 방법론(`process.md`)의 단계에서 스택마다 달라지는 값이다.
 
 ## 테스트
 - `pytest`로 작성하고 `uv run pytest`로 실행한다. 테스트 파일은 `tests/test_<대상>.py`.
-- **service 테스트가 핵심이다.** 비즈니스 규칙(쿼터, 소유권, 상태 전이 등)마다 정상/에러 케이스를 하나 이상 둔다. repository·외부 클라이언트는 `monkeypatch`나 가짜 객체로 대체하고 실제 DB/외부 시스템에 붙지 않는다.
+- **service 테스트가 핵심이다.** 비즈니스 규칙(쿼터, 소유권, 상태 전이 등)마다 정상/에러 케이스를 하나 이상 둔다. repository·외부 클라이언트는 `monkeypatch`나 가짜 객체로 대체한다.
+- **repository 테스트는 실제 DB로 한다.** 쿼리, 유니크 제약, 트랜잭션, 동시 요청은 가짜 객체로 확인할 수 없다. `tests/db_postgres.py`의 `postgres_engine`, `tests/db_mongo.py`의 `mongo_db` fixture를 쓴다. Docker 컨테이너에 테스트마다 빈 데이터베이스를 만들므로, 스키마·인덱스는 앱과 같은 코드로 먼저 만든다. 개발·운영 DB에는 붙지 않는다. MongoDB 컨테이너는 단일 노드라 트랜잭션은 시험할 수 없다.
+- 외부 시스템에는 어떤 테스트도 붙지 않는다.
 - router 테스트는 `fastapi.testclient.TestClient`로 상태 코드와 응답 형태만 확인한다.
 - async 함수는 `async def test_...`로 그대로 쓴다(`asyncio_mode = "auto"`).
 
@@ -66,6 +68,14 @@ SDD 방법론(`process.md`)의 단계에서 스택마다 달라지는 값이다.
 
 - 외부 시스템 클라이언트는 `services/<name>_service.py`의 클래스 하나로 감싸고, 다른 service는 그 클래스를 통해서만 호출한다.
 - 라우터가 없는 백그라운드 컴포넌트(watch, 스케줄러 등)도 DB는 `repository/`, 외부 시스템은 래퍼 클래스를 통해서만 접근한다.
+
+## DB 설계
+스키마·쿼리·인덱스를 정하거나 바꿀 때(PLAN "데이터 변경", repository 구현) 쓰는 DB의 파일만 읽는다. 이 파일과 `CLAUDE.md`가 우선이다.
+
+| DB | 파일 | 쓰는 부분 |
+|---|---|---|
+| PostgreSQL | `.claude/vendor/supabase-postgres-best-practices/references/` | 파일 이름으로 필요한 규칙만 고른다(`schema-`, `query-`, `lock-`, `data-`, `conn-`). `security-rls-*`는 RLS를 쓸 때만 |
+| MongoDB | `.claude/vendor/mongodb-schema-design/SKILL.md` | "Quick Reference"에서 필요한 규칙 파일만, "Embed/Reference Decision Framework". 접근 패턴은 spec과 코드에서 찾고 사용자에게 다시 묻지 않는다. MCP·Atlas 부분은 쓰지 않는다 |
 
 ## 의존성 주입
 - service·repository·외부 시스템 래퍼는 클래스로 만들고 의존 객체를 생성자로 받는다. 다른 클래스를 안에서 직접 만들지 않는다.

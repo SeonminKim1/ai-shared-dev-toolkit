@@ -17,7 +17,7 @@ SDD(Spec-Driven Development)는 "무엇을, 어떻게 만들지"를 문서(spec)
 | 5. IMPLEMENT | 제대로 동작하나? | 코드 + `implement.md` |
 
 ```sh
-/sdd-feat 유저가 주문을 생성한다.          # 새 기능 → docs/api-order-create/
+/sdd-feat 유저가 주문을 생성한다.          # 새 기능 → docs/001-api-order-create/
 /sdd-feat api-order-create 쿠폰 필드 추가   # 기존 기능 수정
 ```
 
@@ -35,6 +35,7 @@ SDD(Spec-Driven Development)는 "무엇을, 어떻게 만들지"를 문서(spec)
 | `skills/sdd-feat/process.md` | 공통 | 방법론: 단계별 기준, Grill(질문 규칙), 문서 관리·커밋 규칙 |
 | `skills/sdd-feat/templates/` | 공통 | 단계별 문서 템플릿 (spec은 `api-`·`ui-`·`component-`·`domain-` 접두사별) |
 | `skills/sdd-feat/tracker-github.md` | 공통 | GitHub Project 이슈·상태·PR 연동 (`CLAUDE.md`에 owner·번호가 있을 때만). `sdd-speckit`도 재사용 |
+| `vendor/` | 공통 | 외부 스킬 원본. 읽는 때는 `process.md` "외부 스킬"과 스택 파일에 정한다 |
 | `skills/sdd-init-fastapi/` | 스택 | 부트스트랩 절차와 기본 코드(`files/`) |
 | `skills/sdd-init-react/` | 스택 | React(Vite) 부트스트랩 절차와 기본 코드(`files/`) |
 | `stacks/fastapi.md` | 스택 | 레이어·DI·에러·테스트 규칙과 "스택 연결 값" |

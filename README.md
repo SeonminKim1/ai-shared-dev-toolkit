@@ -22,13 +22,13 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 
 ## 🧭 개발 흐름
 
-<img src="docs/sdd-flow.svg" alt="SDD 개발 흐름: 기획, 디자인, 프로젝트 세팅은 1회, 기능과 문서 정리는 반복, 계획이 바뀌면 기획으로" width="100%">
+<img src="docs/sdd-flow.svg" alt="SDD 개발 흐름: 프로젝트 세팅만 1회, 기능과 문서 정리는 반복, 계획이나 디자인이 바뀌면 기획과 디자인을 다시 진행" width="100%">
 
 | 단계 | 명령 | 역할 | 시점 |
 |---|---|---|---|
-| 1. 기획 | `/sdd-idea <메모>` | 아이디어를 로드맵과 요구사항으로 구체화 | 프로젝트 시작 |
-| 2. 디자인 | `/sdd-design` | 시안 비교 후 디자인 기준 확정 | 프로젝트 시작 |
-| 3. 프로젝트 세팅 | `/sdd-init-fastapi`<br>`/sdd-init-react` | 기본 구조와 `CLAUDE.md` 생성 | 프로젝트 시작 |
+| 1. 기획 | `/sdd-idea <메모>` | 아이디어를 로드맵과 요구사항으로 구체화 | 시작할 때, 계획이 바뀔 때 |
+| 2. 디자인 | `/sdd-design` | 시안 비교 후 디자인 기준 확정 | 시작할 때, 디자인이 바뀔 때 |
+| 3. 프로젝트 세팅 | `/sdd-init-fastapi`<br>`/sdd-init-react` | 기본 구조와 `CLAUDE.md` 생성 | 시작할 때 1회 |
 | 4. 기능 | `/sdd-feat <설명>` | 명세 → 구현 → 리뷰 → PR | 기능마다 |
 | 5. 문서 정리 | `/sdd-docs` | 문서를 코드와 일치시키고 로드맵 재검토 | 마일스톤마다 |
 

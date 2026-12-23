@@ -76,4 +76,4 @@ description: 빈 프로젝트에 React + TypeScript(Vite) 프론트엔드 기본
    ```
 9. **확인**: `npm run lint`, `npm run format`, `npm run typecheck`, `npm test`, `npm run build`가 모두 통과해야 한다.
 10. **커밋**: `sdd-init-fastapi` 10번과 같다.
-11. **보고**: 만든 파일 목록과 다음 할 일("`/sdd-feat <기능 설명>`으로 첫 기능 시작", `docs/ui-design.md`가 없으면 먼저 `/sdd-design`)을 알려준다.
+11. **보고**: 만든 파일 목록과 다음 할 일("`/sdd-feat <기능 설명>`으로 첫 기능 시작", `docs/ui-design.md`가 없으면 첫 화면 전에 `/sdd-design`)을 알려준다.

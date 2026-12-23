@@ -29,7 +29,7 @@ scripts/sync-vendor.sh --apply tdd     # 확인한 스킬만 반영
 scripts/sync-vendor.sh --verify        # 원본 그대로인지 확인
 ```
 
-읽는 때를 바꾸면 루트 `README.md`의 "외부 스킬" 표도 맞춘다.
+참조 시점을 바꾸면 루트 `README.md`의 "외부 스킬" 표도 맞춘다.
 
 ## 규칙
 - 자산은 가능하면 특정 프로젝트/언어에 종속되지 않게 작성한다. 개인용(특정 블로그·OS 전용 등)이면 README에 명시한다.

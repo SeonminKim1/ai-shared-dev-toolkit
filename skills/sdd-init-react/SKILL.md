@@ -1,6 +1,6 @@
 ---
 name: sdd-init-react
-description: 빈 프로젝트에 React + TypeScript(Vite) 프론트엔드 뼈대와 SDD용 CLAUDE.md·README를 만든다. 새 React 프로젝트를 시작하거나 "템플릿대로 세팅해줘"라고 할 때, 첫 기능(`/sdd-feat`)을 시작하기 전에 사용.
+description: 빈 프로젝트에 React + TypeScript(Vite) 프론트엔드 기본 구조와 SDD용 CLAUDE.md·README를 만든다. 새 React 프로젝트를 시작하거나 "템플릿대로 세팅해줘"라고 할 때, 첫 기능(`/sdd-feat`)을 시작하기 전에 사용.
 ---
 
 # /sdd-init-react

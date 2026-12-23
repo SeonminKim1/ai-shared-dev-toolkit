@@ -10,7 +10,7 @@ description: 빈 프로젝트에 FastAPI + Python(uv) 백엔드 뼈대와 SDD용
 **대상 폴더** (`/sdd-init-<stack> [폴더]`, 생략하면 저장소 루트): 모노레포의 하위 폴더(예: `backend`, `console`)에 만들 때 쓴다. 아래 단계의 경로·명령은 대상 폴더 기준이고, 하위 폴더면 다음만 다르다.
 - `.claude/`와 기능 문서(`docs/`)는 저장소 루트에 하나만 둔다.
 - `CLAUDE.md`(7번): 대상 폴더에 만들고, import는 상대 경로(`@../.claude/stacks/<stack>.md`), 스택 import 아래에 "스택 파일의 경로·명령은 이 폴더 기준" 한 줄을 둔다. 프로젝트 개요·서비스 요구사항·기능 문서 위치·이슈 트래커는 루트 `CLAUDE.md`에 두고, 루트에는 `## 저장소 구성` 표(폴더 | 내용 | 스택 규칙)에 이 폴더 행을 더한다. 루트 `CLAUDE.md`가 이미 있으면 덮어쓰지 않는다.
-- `README.md`·`docs/getting-started.md`(8번): 루트에 하나씩만 둔다. `getting-started.md`에 `## <폴더>` 섹션(실행·환경 변수·API/화면 표)을 더하고, 명령은 `cd <폴더> && ...`로 쓴다. 템플릿이 대상 폴더에 만든 `README.md`는 지운다.
+- `README.md`(8번): 루트 하나에 `## <폴더>` 섹션(실행·환경 변수·API/화면 표)으로 더한다. 명령은 `cd <폴더> && ...`로 쓴다. 템플릿이 대상 폴더에 만든 `README.md`는 지운다.
 
 1. **확인**: 저장소 루트의 `.claude/stacks/fastapi.md`와 `.claude/skills/sdd-feat/`이 있는지 본다. 없으면 `.claude` 서브모듈이 초기화되지 않은 것이므로 `git submodule update --init`을 안내하고 멈춘다. 대상 폴더에 `src/`가 이미 있으면 덮어쓰지 말고 무엇을 할지 묻는다.
 2. **질문 한 번에 하기**(AskUserQuestion, 루트 `CLAUDE.md`·문서에 이미 정해진 값은 묻지 않고 쓴다): 서비스 한 줄 설명 / DB(MongoDB, PostgreSQL, 둘 다, 없음) / 연동할 외부 시스템(없음 가능) / 이슈 트래커: GitHub Project owner·Project 번호(없음 가능. 있으면 `gh project view <번호> --owner <owner>`로 제목 확인).
@@ -60,21 +60,10 @@ description: 빈 프로젝트에 FastAPI + Python(uv) 백엔드 뼈대와 SDD용
    ## 서비스 요구사항
    - <서비스 전체에 걸친 비즈니스 규칙. 기능 단위 요구사항은 docs/NNN-<feature-name>/prd.md에 쓴다>
    ```
-8. **`README.md`와 `docs/getting-started.md`** (있으면 덮어쓰지 않고 없는 부분만 더한다). README는 소개만, 실행 방법과 표는 `getting-started.md`에 둔다.
+8. **`README.md`** (있으면 덮어쓰지 않고 없는 부분만 더한다)
    ```markdown
-   # <서비스 이름>
+   # <프로젝트 이름>
    <서비스 한 줄 설명>
-
-   ## 핵심 기능
-   (기능을 만들 때마다 한 줄씩)
-
-   ## 문서
-   | 문서 | 내용 |
-   | [실행 방법](docs/getting-started.md) | 실행, 환경 변수, API·화면 표 |
-   (`docs/overview.md`, `docs/roadmap.md`가 있으면 행을 더한다)
-   ```
-   ```markdown
-   # 실행 방법
 
    ## 요구 사항
    - Python 3.11+, uv, <DB>, <외부 시스템>, Docker(DB가 있으면 테스트용)

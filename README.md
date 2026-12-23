@@ -8,26 +8,27 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 
 | 명령 | 하는 일 |
 |---|---|
-| [`/sdd-idea <메모>`](#-개발-흐름) | 아이디어 메모를 개요·로드맵·요구사항으로 정리 |
+| [`/sdd-idea <메모>`](#-개발-흐름) | 아이디어 메모를 로드맵과 요구사항으로 정리 |
 | [`/sdd-init-fastapi`](#-개발-흐름) | 새 FastAPI 프로젝트 뼈대 생성 (첫 기능 전에 1회) |
 | [`/sdd-init-react`](#-개발-흐름) | 새 React(Vite) 프로젝트 뼈대 생성 (첫 기능 전에 1회) |
 | [`/sdd-design`](#-개발-흐름) | 화면 시안을 비교해 디자인 기준 결정 (첫 화면 전에 1회) |
 | [`/sdd-feat <기능 설명>`](#-개발-흐름) | SDD 5단계로 기능 추가·수정 (명령 하나로 진행) |
-| [`/sdd-arch-diagram <그릴 내용>`](#-sdd-arch-diagram) | 기술 로고가 들어간 아키텍처 그림을 README용 SVG로 생성 |
+| [`/sdd-docs`](#-개발-흐름) | 문서를 코드와 맞추고 겹친 내용 정리 (단계가 끝날 때) |
+| [`/arch-diagram <그릴 내용>`](#-arch-diagram) | 기술 로고가 들어간 아키텍처 그림을 README용 SVG로 생성 |
 
 <br>
 
 ## 🧭 개발 흐름
 
-문서(spec)를 먼저 정하고 코드를 쓰는 SDD(Spec-Driven Development) 방식이다. 1~3은 프로젝트에 한 번, 4는 기능마다 반복한다.
+문서(spec)를 먼저 정하고 코드를 쓰는 SDD(Spec-Driven Development) 방식이다. 1~3은 프로젝트에 한 번, 4는 기능마다, 5는 로드맵의 한 단계가 끝날 때마다 한다. `sdd-`가 붙은 명령은 이 순서에 들어가고, 붙지 않은 `/arch-diagram`은 아무 때나 따로 쓴다.
 
 | 순서 | 명령 | 남는 문서 |
 |---|---|---|
-| 1. 기획 | `/sdd-idea <메모>` | `docs/overview.md`, `docs/roadmap.md`, `CLAUDE.md` 요구사항 |
-| 2. 뼈대 | `/sdd-init-fastapi backend`, `/sdd-init-react console` | `README.md`, `docs/getting-started.md`, `CLAUDE.md` |
+| 1. 기획 | `/sdd-idea <메모>` | `docs/roadmap.md`, `CLAUDE.md` 요구사항 |
+| 2. 뼈대 | `/sdd-init-fastapi backend`, `/sdd-init-react console` | `README.md`, `CLAUDE.md` |
 | 3. 디자인 | `/sdd-design` | `docs/ui-design.md` |
 | 4. 기능 | `/sdd-feat <시작 문장>` → `/code-review` → PR | `docs/NNN-<기능>/`, 로드맵 체크 |
-| 구조가 바뀌면 | `/sdd-arch-diagram <그릴 내용>` | `docs/architecture/` |
+| 5. 문서 정리 | `/sdd-docs` | README·로드맵을 코드와 맞춤, 구조 그림 |
 
 ```sh
 /sdd-feat                                       # 로드맵의 다음 기능
@@ -35,7 +36,7 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 /sdd-feat api-order-create 쿠폰 필드 추가        # 기존 기능 수정
 ```
 
-문서마다 답하는 질문과 고치는 때는 [process.md](skills/sdd-feat/process.md)의 "프로젝트 문서"에 있다.
+문서마다 맡은 내용은 [process.md](skills/sdd-feat/process.md)의 "프로젝트 문서"에 있다.
 
 지원 스택은 **FastAPI**(init 스킬 포함), **Spring Boot**(규칙 초안), **React**(프론트엔드, init 스킬 포함)이며, 스택 규칙은 `stacks/`에 있다.
 
@@ -43,15 +44,15 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 
 <br>
 
-## 📚 sdd-arch-diagram
+## 📚 arch-diagram
 
 아키텍처·배포 구조 그림을 JSON 원본에서 기술 로고가 들어간 SVG로 만든다. 시퀀스·ERD 같은 그림은 로고 없이 만든다.
 
 ```
-/sdd-arch-diagram <그릴 내용 또는 고칠 그림 경로>
+/arch-diagram <그릴 내용 또는 고칠 그림 경로>
 ```
 
-필요한 프로그램 · 스크립트 직접 쓰기 · 예시 그림은 [skills/sdd-arch-diagram/README.md](skills/sdd-arch-diagram/README.md) 참고
+필요한 프로그램 · 스크립트 직접 쓰기 · 예시 그림은 [skills/arch-diagram/README.md](skills/arch-diagram/README.md) 참고
 
 <br>
 
@@ -78,7 +79,7 @@ scripts/sync-vendor.sh --verify        # 원본 그대로인지 확인
 
 <br>
 
-학습·글쓰기 스킬(`/learning-examples`, `/tistory-post`)은 [ai-shared-learning-toolkit](https://github.com/SeonminKim1/ai-shared-learning-toolkit)으로 옮겼다.
+학습·글쓰기 스킬(`/learning-examples`, `/tistory-post`)은 [ai-shared-study-toolkit](https://github.com/SeonminKim1/ai-shared-study-toolkit)으로 옮겼다.
 
 <br>
 

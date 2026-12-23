@@ -31,9 +31,10 @@ description: 빈 프로젝트에 React + TypeScript(Vite) 프론트엔드 뼈대
    - 라우팅이 필요하면 `App.tsx`에 `BrowserRouter`·`Routes`로 `HomePage`를 `/`에 등록하고, Netlify·Cloudflare Pages면 `public/_redirects`에 `/* /index.html 200`을 둔다.
 6. **`.gitignore`**: 템플릿 내용에 `.env*`, `!.env.example`, `.DS_Store`, `.sdd-init-tmp/`를 더한다.
 7. **`CLAUDE.md`**: `.claude/skills/sdd-init-fastapi/SKILL.md` 7번 틀을 쓰되, 첫 문단의 "FastAPI"를 "React"로, import를 `@.claude/stacks/react.md`로, 프로젝트 개요의 스택을 `React + TypeScript(Vite) + <라우팅·외부 SDK>, <배포 대상> 배포`로 바꾼다. 스타일링 방식(기본: CSS Modules)도 개요에 적는다.
-8. **`README.md`와 `docs/getting-started.md`**: README는 `.claude/skills/sdd-init-fastapi/SKILL.md` 8번 틀을 쓴다. `getting-started.md`는 아래 틀을 쓴다.
+8. **`README.md`**
    ```markdown
-   # 실행 방법
+   # <서비스 이름>
+   <서비스 한 줄 설명>
 
    ## 요구 사항
    - Node.js 20.19+ (또는 22.12+), npm

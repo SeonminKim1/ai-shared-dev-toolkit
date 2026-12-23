@@ -12,7 +12,7 @@ disable-model-invocation: true
 코드를 쓰기 전에 화면의 모양을 정한다. 결과는 `docs/ui-design.md` 하나이고, 이후 모든 `ui-` 기능이 이 문서를 따른다. 앱 코드는 고치지 않는다.
 
 ## 1. 읽기
-- `docs/overview.md`, `docs/roadmap.md`의 `ui-` 기능, `CLAUDE.md`, `docs/reference/`의 참고 이미지를 읽는다. 개요가 없으면 서비스와 대상 사용자를 먼저 묻는다.
+- `docs/roadmap.md`의 목표·범위와 `ui-` 기능, `CLAUDE.md`, `docs/reference/`의 참고 이미지를 읽는다. 로드맵이 없으면 서비스와 대상 사용자를 먼저 묻는다.
 - `docs/ui-design.md`가 있으면 **고치기**: 바꿀 부분만 시안으로 비교한다. 화면이 이미 있으면 지금 화면을 캡처해 함께 본다.
 - `.claude/vendor/frontend-design/SKILL.md`를 읽는다. 사용자가 말한 방향, `CLAUDE.md`, 이 파일이 우선이다.
 

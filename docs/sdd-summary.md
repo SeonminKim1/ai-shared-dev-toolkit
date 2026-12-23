@@ -42,13 +42,13 @@
 
 ## 정리한 것 (12-23)
 - spec-kit 기반 `sdd-speckit`과 `gstack` 메모 삭제: `sdd-feat`과 역할이 겹치고 잘 쓰지 않음. 필요하면 git 기록에서 찾는다
-- `learning-examples`·`tistory-post`는 ai-shared-learning-toolkit으로 이전
-- `arch-diagram` → `sdd-arch-diagram`
+- `learning-examples`·`tistory-post`는 ai-shared-study-toolkit으로 이전
 
 <br>
 
 ## 기획·디자인·프로젝트 문서 (12-23)
-- `/sdd-idea`: 메모 → `docs/overview.md`·`docs/roadmap.md`. 로드맵의 "시작 문장"을 `/sdd-feat`에 그대로 넘긴다
+- `/sdd-idea`: 메모 → `docs/roadmap.md`(목표, 범위, 순서). 로드맵의 "시작 문장"을 `/sdd-feat`에 그대로 넘긴다
 - `/sdd-design`: 시안 비교 → `docs/ui-design.md`. 화면을 만든 뒤 디자인을 다시 맞추는 일을 줄이기 위함
-- 프로젝트 문서를 질문 하나씩으로 나눔(README는 소개만). `pj-k8s-lab-cloud`에서 잘 맞던 구분을 옮김
+- `/sdd-docs`: 단계가 끝날 때 문서를 코드와 맞추고 겹침을 줄임. 구조 그림은 `arch-diagram`을 불러 갱신
+- 프로젝트 문서는 `CLAUDE.md`·README·로드맵·디자인 기준 네 개가 기본. 나머지는 필요할 때만 만들어 역할이 겹치지 않게 함
 - 외부 스킬은 `vendor/`에 원본만 두고 정한 단계에서만 읽음

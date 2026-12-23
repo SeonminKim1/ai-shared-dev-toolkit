@@ -36,7 +36,8 @@ SDD(Spec-Driven Development)는 "무엇을, 어떻게 만들지"를 문서(spec)
 | `skills/sdd-feat/templates/` | 공통 | 단계별 문서 템플릿 (spec은 `api-`·`ui-`·`component-`·`domain-` 접두사별) |
 | `skills/sdd-feat/tracker-github.md` | 공통 | GitHub Project 이슈·상태·PR 연동 (`CLAUDE.md`에 owner·번호가 있을 때만) |
 | `vendor/` | 공통 | 외부 스킬 원본. 읽는 때는 `process.md` "외부 스킬"과 스택 파일에 정한다 |
-| `skills/sdd-idea/`, `skills/sdd-design/` | 공통 | 기능을 시작하기 전의 기획(개요·로드맵)과 디자인 기준 |
+| `skills/sdd-idea/`, `skills/sdd-design/` | 공통 | 기능을 시작하기 전의 기획(로드맵)과 디자인 기준 |
+| `skills/sdd-docs/` | 공통 | 단계가 끝난 뒤 문서 정리 |
 | `skills/sdd-init-fastapi/` | 스택 | 부트스트랩 절차와 기본 코드(`files/`) |
 | `skills/sdd-init-react/` | 스택 | React(Vite) 부트스트랩 절차와 기본 코드(`files/`) |
 | `stacks/fastapi.md` | 스택 | 레이어·DI·에러·테스트 규칙과 "스택 연결 값" |

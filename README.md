@@ -5,7 +5,7 @@
 코드보다 명세(spec)를 먼저 확정하고, 확정한 명세를 기준으로 구현하고 검증한다.
 
 - **명세가 기준**: 명세에 없는 동작은 추측해서 구현하지 않고, 명세를 먼저 수정한다.
-- **전 과정 지원**: 기획, 디자인, 기능 개발, 문서 정리를 `sdd-*` 명령으로 진행한다.
+- **전 과정 지원**: 기획, 디자인, 기능 개발, 마일스톤 마무리를 `sdd-*` 명령으로 진행한다.
 - **기록 유지**: 기능마다 요구사항부터 구현 결과까지 `docs/`에 남는다.
 
 프로젝트에 `.claude` 서브모듈로 추가해 사용한다.
@@ -24,7 +24,7 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 
 ### 전체 흐름
 
-<img src="docs/sdd-flow.svg" alt="SDD 개발 프로세스: 기획, 디자인, 기능 개발, 문서 정리를 마일스톤마다 반복하고, 기능 개발은 PRD부터 PR까지를 기능마다 반복한다. 단계별 핵심 문서와 외부 스킬을 함께 표시한다. 프로젝트 세팅은 첫 기능 개발 전에 1회" width="100%">
+<img src="docs/sdd-flow.svg" alt="SDD 개발 프로세스: 기획, 디자인, 기능 개발, 마일스톤 마무리를 마일스톤마다 반복하고, 기능 개발은 PRD부터 PR까지를 기능마다 반복한다. 단계별 핵심 문서와 외부 스킬을 함께 표시한다. 프로젝트 세팅은 첫 기능 개발 전에 1회" width="100%">
 
 ### 단계별 명령과 결과물
 
@@ -33,14 +33,14 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 | **1. 기획**<br>`/sdd-idea <아이디어>` | 아이디어를 로드맵과<br>요구사항으로 구체화 | `docs/roadmap.md`<br>`CLAUDE.md` | [grilling](https://github.com/mattpocock/skills)<br>요구사항의 빈틈을 묻는 질문 방식 |
 | **2. 디자인**<br>`/sdd-design` | 시안을 비교해<br>디자인 시스템의 기준 확정 | `docs/ui-design.md` | [frontend-design](https://github.com/anthropics/skills)<br>개성 있는 화면 시안을 만드는 기준 |
 | **3. 기능 개발**<br>`/sdd-feat <설명>` | 명세를 확정하고 구현 | `docs/NNN-<feature>/`<br>코드, PR | [기능 개발 단계](#기능-개발-단계) 참고 |
-| **4. 문서 정리**<br>`/sdd-docs` | 문서를 코드와 맞추고<br>로드맵 재검토 | 갱신된 문서<br>다음 계획 | |
+| **4. 마일스톤 마무리**<br>`/sdd-docs` | 빠뜨린 문서를 고치고<br>로드맵 재검토 | `docs/roadmap.md`<br>정리된 문서 | |
 
 - **프로젝트 세팅**: 첫 기능 개발 전에 `/sdd-init-fastapi`, `/sdd-init-react`로 기본 구조와 `CLAUDE.md`를 만든다.
 - **마일스톤**: 함께 완성할 기능의 묶음. 완료하면 직접 사용해 볼 수 있는 결과가 나온다.
 - **계획 변경**: 새로 떠오른 기능은 로드맵의 다음 마일스톤에 넣는다. 우선순위나 방향이 바뀌면 `/sdd-idea`를 다시 실행한다.
 - **디자인**: `/sdd-design`은 색, 글꼴, 공통 컴포넌트의 기준을 문서로 정한다. 화면이 없거나 디자인이 바뀌지 않으면 생략한다.
 - **디자인 시스템**: 정한 기준을 공통 코드로 만드는 작업. 로드맵에 자동으로 들어가므로 `/sdd-feat`을 순서대로 실행하면 된다. 디자인을 바꿀 때도 같다.
-- **아키텍처 다이어그램**: 문서 정리 단계에서 생성하고 갱신한다. 다이어그램만 필요하면 [`/arch-diagram`](skills/arch-diagram/README.md)을 직접 실행한다.
+- **아키텍처 다이어그램**: 구성이 바뀐 기능을 개발할 때 함께 갱신한다. 다이어그램만 필요하면 [`/arch-diagram`](skills/arch-diagram/README.md)을 직접 실행한다.
 
 ---
 
@@ -59,6 +59,7 @@ git submodule add https://github.com/SeonminKim1/ai-shared-dev-toolkit.git .clau
 
 - **명령**: `/sdd-feat`만 입력하면 로드맵의 다음 기능을 시작한다. 로드맵에 없는 기능은 `/sdd-feat <설명>`, 기존 기능 수정은 `/sdd-feat <기능 이름> <변경 내용>`으로 한다.
 - **버그, 문구 수정**: 명세가 바뀌지 않으면 바로 구현한다. 동작이 달라지면 SPEC부터 시작한다.
+- **문서 갱신**: 코드가 바뀌어 틀려진 문서는 같은 PR에서 고친다. 마일스톤 마무리에서는 빠뜨린 것과 겹친 내용만 정리한다.
 - **PR 머지**: 사용자가 직접 한다.
 - **더 보기**: [sdd-feat](skills/sdd-feat/README.md)에서 변경 크기별 절차, 개발 중 변경, 스택 추가 방법을 설명한다.
 
@@ -82,7 +83,7 @@ ai-shared-dev-toolkit/
 │   ├── sdd-init-fastapi/     프로젝트 세팅 (백엔드, 1회)
 │   ├── sdd-init-react/       프로젝트 세팅 (프론트엔드, 1회)
 │   ├── sdd-feat/             3. 기능 개발
-│   ├── sdd-docs/             4. 문서 정리
+│   ├── sdd-docs/             4. 마일스톤 마무리
 │   └── arch-diagram/         아키텍처 다이어그램
 ├── stacks/                   스택별 코드 규칙
 │   ├── fastapi.md            백엔드

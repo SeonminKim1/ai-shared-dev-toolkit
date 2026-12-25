@@ -22,7 +22,7 @@ SDD 방법론(`process.md`)의 단계에서 스택마다 달라지는 값이다.
 | **데이터 변경** | 정적 데이터 파일(`public/` 아래 JSON 등)의 구조, `localStorage`·`IndexedDB`의 키와 형식, 이미 저장된 데이터와의 호환(버전 키 등) |
 | **엣지 케이스** | 탭 전환·백그라운드에서 타이머·애니메이션, 새로고침·뒤로가기 때 진행 상태, 언마운트 뒤 도착한 비동기 결과, 연타·중복 클릭, 느린 네트워크·오프라인, 360px 폭·키보드 조작. 코드에서는 effect cleanup(타이머·구독 해제), `AbortController`, 상태 전이를 reducer 한 곳에 모으는 방식으로 지킨다 |
 | **README 갱신 대상** | 화면 표(경로, 설명) |
-| **추가 완료 항목** | `npm run preview`로 빌드 결과 확인, 모바일 폭(360px)과 데스크톱에서 레이아웃 확인, 브라우저 콘솔에 에러·경고 없음, 바뀐 화면 파일을 `.claude/vendor/web-design-guidelines/references/command.md`로 한 번 점검(이 파일과 `CLAUDE.md`가 우선. 고치지 않은 지적은 이유를 기록) |
+| **추가 완료 항목** | `npm run preview`로 빌드 결과 확인, 모바일 폭(360px)과 데스크톱에서 레이아웃 확인(가장 긴 값(이름·에러 문구)을 넣어 겹침·잘림까지. jsdom은 레이아웃을 계산하지 않아 테스트가 통과해도 남는다), 브라우저 콘솔에 에러·경고 없음, 바뀐 화면 파일을 `.claude/vendor/web-design-guidelines/references/command.md`로 한 번 점검(이 파일과 `CLAUDE.md`가 우선. 고치지 않은 지적은 이유를 기록) |
 
 ## TypeScript 규칙
 - 패키지 관리·스크립트 실행은 `npm`만 쓴다(`yarn`/`pnpm` 혼용 금지). lint는 Vite 템플릿 기본 linter(지금은 oxlint), 포맷은 Prettier만 쓴다.
@@ -51,7 +51,7 @@ SDD 방법론(`process.md`)의 단계에서 스택마다 달라지는 값이다.
 | `scripts/` | 빌드 타임 스크립트(데이터 생성·검사 등). 앱과 함께 쓰는 타입·순수 로직은 `src/types/`·`src/lib/`에서 import한다. 생성 결과는 손으로 고치지 않는다 | `src/`의 React 코드 import |
 
 - 상태는 `useState`·`useReducer`를 기본으로 한다. 여러 화면이 공유하는 상태가 생기면 Context나 상태 라이브러리 도입을 PLAN에서 결정한다.
-- 색·간격·글꼴·모서리 값은 `src/index.css`의 CSS 변수로만 정하고 CSS Module은 변수를 쓴다(다른 스타일링 방식이면 그 방식의 토큰). 버튼·입력칸·배지처럼 두 화면 이상이 쓰는 것은 `components/`의 공통 컴포넌트로 둔다. 값의 기준은 `docs/ui-design.md`이고, 코드로 옮긴 뒤에는 `src/index.css`다(문서에는 의도와 규칙을 남긴다).
+- 색·간격·글꼴·모서리 값은 토큰 파일(기본 `src/index.css`, 프로젝트가 따로 정하면 그 파일)의 CSS 변수로만 정하고 CSS Module은 변수를 쓴다(다른 스타일링 방식이면 그 방식의 토큰). 버튼·입력칸·배지처럼 두 화면 이상이 쓰는 것은 `components/`의 공통 컴포넌트로 둔다. 값의 기준은 `docs/ui-design.md`이고, 코드로 옮긴 뒤에는 토큰 파일이다(문서에는 의도와 규칙을 남긴다).
 - 외부 SDK(광고, 분석 등)는 `data/<name>Client.ts` 하나로 감싸고, 다른 곳은 그 모듈을 통해서만 쓴다.
 
 **파일 이름**
